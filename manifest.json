@@ -16,7 +16,7 @@
    "minimum_chrome_version": "38",
    "name": "u360gts configurator",
    "offline_enabled": true,
-   "permissions": [ "https://www.google-analytics.com/", "https://maps.googleapis.com/*", "https://*.github.com/", "https://*.githubusercontent.com/", "http://*.u360gts.com/", "https://*.amazonaws.com/", "https://u360gts.slack.com/*", "serial", "usb", "storage", "fileSystem", "fileSystem.write", "fileSystem.retainEntries", "notifications", "alwaysOnTopWindows", "system.network", {
+   "permissions": [ "https://www.google-analytics.com/", "https://maps.googleapis.com/*", "https://*.basemaps.cartocdn.com/*", "https://*.tile.openstreetmap.fr/*", "https://tile-cyclosm.openstreetmap.fr/*", "https://*.tile.opentopomap.org/*", "https://tile.openstreetmap.de/*", "https://tile.openstreetmap.org/*", "https://*.github.com/", "https://*.githubusercontent.com/", "http://*.u360gts.com/", "https://*.amazonaws.com/", "https://u360gts.slack.com/*", "serial", "usb", "storage", "fileSystem", "fileSystem.write", "fileSystem.retainEntries", "notifications", "alwaysOnTopWindows", "system.network", {
       "usbDevices": [ {
          "productId": 57105,
          "vendorId": 1155
