@@ -34,7 +34,7 @@
       }
    },
    "update_url": "https://clients2.google.com/service/update2/crx",
-   "version": "4.3.0",
+   "version": "4.4.0",
    "webview": {
       "partitions": [ {
          "accessible_resources": [ "tabs/map.html", "/js/tabs/map.js", "/images/icons/tracker-map-icon.png", "/js/libraries/openlayer/css/ol.css", "/js/libraries/openlayer/build/ol.js", "/js/libraries/openlayer/build/ol.js.map" ],
