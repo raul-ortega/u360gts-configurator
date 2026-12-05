@@ -16,3 +16,7 @@ nbproject/project.xml
 nbproject/private/private.xml
 .DS_Store
 u360gts-configurator_dev4.1.0.zip
+dist/
+.cache/
+__pycache__/
+*.pyc

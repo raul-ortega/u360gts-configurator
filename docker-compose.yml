@@ -1,0 +1,21 @@
+version: "3.8"
+
+services:
+  dist:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: u360gts-configurator-builder:4.3.1
+    environment:
+      NWJS_VERSION: "0.80.0"
+      APP_NAME: "u360gts-configurator"
+      APP_ID: "com.u360gts.configurator"
+      # Space-separated subset of: linux-x64 linux-ia32 osx-x64 win-ia32 win-x64
+      TARGETS: "${TARGETS:-linux-x64 linux-ia32 osx-x64 win-ia32 win-x64}"
+    # Run as the host user so that the generated artifacts in ./dist are owned
+    # by you (adjust to your own `id -u`/`id -g` if they are not 1002/1002).
+    user: "1002:1002"
+    volumes:
+      - ./dist:/out
+      # Persist the downloaded NW.js runtimes between builds.
+      - ./.cache:/cache

@@ -1,0 +1,9 @@
+.git
+.gitignore
+dist
+.cache
+issue_26.md
+issue_26.pdf
+Dockerfile
+docker-compose.yml
+.dockerignore
