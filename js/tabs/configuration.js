@@ -281,6 +281,8 @@ TABS.configuration.calibrateMag = function () {
         GUI.interval_remove("calibratemag_interval");
         GUI.log(i18n.getMessage("configurationCalibrationFinishedLogMessage"));
         GUI.calibrate_lock = false;
+        // Re-sync the GUI with the firmware configuration (issue #27)
+        TABS.configuration.getData();
     }, 12000);
 };
 
@@ -312,6 +314,11 @@ TABS.configuration.parseCalibratePan = function (line) {
     } else if (line.contains("has finished")) {
         GUI.log(i18n.getMessage("configurationCalibrationFinishedLogMessage"));
         GUI.calibrate_lock = false;
+        // Re-read the whole configuration so the GUI reflects any value the
+        // firmware changed during calibration (e.g. the inverted servo state)
+        // without needing a reconnect (issue #27). getData() also restores
+        // lastCommand to "set", re-enabling the config-line parser.
+        TABS.configuration.getData();
     }
 }
 

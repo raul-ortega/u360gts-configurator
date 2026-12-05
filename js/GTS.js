@@ -84,6 +84,10 @@ var GTS = {
                             TABS.configuration.setCheckBox("mag_calibrated-checkbox", true);
                             GUI.log(i18n.getMessage("configurationCalibrationFinishedMessage"));
                             GUI.calibrate_lock = false;
+                            // Re-sync the GUI with the firmware configuration
+                            // (issue #27): any value changed during calibration
+                            // is reflected without reconnecting.
+                            TABS.configuration.getData();
                         }
                         break;
 					case "tilt":
