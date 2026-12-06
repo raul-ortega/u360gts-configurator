@@ -899,6 +899,9 @@
     "disconnect": {
         "message": "Desconectar"
     },
+    "disconnectTimeout": {
+        "message": "Se agotó el tiempo de espera al desconectar, \u003Cspan class=\"message-negative\">forzando el cierre\u003C/span>"
+    },
     "eeprom_saved_ok": {
         "message": "EEPROM  \u003Cspan class=\"message-positive\">guardada\u003C/span>"
     },
@@ -3516,6 +3519,9 @@
     },
     "tabSim": {
         "message": "Simulador"
+    },
+    "simulationNotConnected": {
+        "message": "Simulación no iniciada: \u003Cspan class=\"message-negative\">sin conexión serie\u003C/span>. Conecta primero al tracker."
     },
     "simMode": {
         "message": "Modo Simulador"

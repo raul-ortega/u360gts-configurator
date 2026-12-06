@@ -917,6 +917,9 @@
     "disconnect": {
         "message": "Disconnect"
     },
+    "disconnectTimeout": {
+        "message": "Disconnect timed out, \u003Cspan class=\"message-negative\">forcing close\u003C/span>"
+    },
     "eeprom_saved_ok": {
         "message": "EEPROM \u003Cspan class=\"message-positive\">saved\u003C/span>"
     },
@@ -3580,6 +3583,9 @@
     },
     "tabSim": {
         "message": "Simulator"
+    },
+    "simulationNotConnected": {
+        "message": "Simulation not started: \u003Cspan class=\"message-negative\">no serial connection\u003C/span>. Connect to the tracker first."
     },
     "simMode": {
         "message": "Simulator Mode"
