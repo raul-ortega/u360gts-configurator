@@ -194,7 +194,10 @@ var serial = {
 
 			self.localIp = $('div#client-override-option #client-override-select').val();
 			 
-			chrome.sockets.udp.bind(createInfo.socketId, self.localIp, 9876, function (result){
+			// the RoboRemo WiFi<->UART bridge firmware replies to the fixed UDP
+			// port 14550 (the port it listens on) instead of the datagram source
+			// port, so bind locally to the same port or no reply is ever seen
+			chrome.sockets.udp.bind(createInfo.socketId, self.localIp, 14550, function (result){
 				console.log('onConnectedCallback', result)
 				if(result == 0) {
 						self.connected = true;
