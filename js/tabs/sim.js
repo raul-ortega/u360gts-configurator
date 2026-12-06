@@ -33,6 +33,13 @@ TABS.sim.initialize = function (callback) {
 
         $(".simulator-start").on('click', function (e) {
 
+            // without a serial link the packets would go nowhere while the
+            // map icon happily moves - refuse to start instead (#26)
+            if (!serial.connected) {
+                $("#simulator-log").html(i18n.getMessage('simulationNotConnected'));
+                return;
+            }
+
             $("#simulator-log").html('');
 
             $('.simulator-start').hide();
