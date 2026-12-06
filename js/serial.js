@@ -386,13 +386,40 @@ var serial = {
             var data = self.outputBuffer[0].data,
                 callback = self.outputBuffer[0].callback;
             
+            // drop the current entry and keep the queue moving; every exit
+            // path must go through this, otherwise a failed send would leave
+            // the buffer stuck with transmitting = true forever (#26)
+            function advance() {
+                self.outputBuffer.shift();
+
+                // if there is any data in the queue fire send immediately, otherwise stop trasmitting
+                if (self.outputBuffer.length) {
+                    // keep the buffer withing reasonable limits
+                    if (self.outputBuffer.length > 100) {
+                        var dropped = 0;
+
+                        while (self.outputBuffer.length > 100) {
+                            self.outputBuffer.pop();
+                            dropped++;
+                        }
+
+                        console.log(self.logHead + 'Send buffer overflowing, dropped: ' + dropped + ' entries');
+                    }
+
+                    send();
+                } else {
+                    self.transmitting = false;
+                }
+            }
+
             if (!self.connected) {
                 console.log('attempting to send when disconnected');
                 if (callback) callback({
                     bytesSent: 0,
-                    error: 'undefined'
-               });
-               return;
+                    error: 'disconnected'
+                });
+                advance();
+                return;
             }
 
 	    var sendUpd = function(socketId, data, callback) {
@@ -414,8 +441,9 @@ var serial = {
                     if (callback) callback({
                         bytesSent: 0,
                         error: 'undefined'
-                   });
-                   return;
+                    });
+                    advance();
+                    return;
                 }
                 
                 // tcp send error
@@ -435,6 +463,7 @@ var serial = {
                          bytesSent: 0,
                          error: error
                     });
+                    advance();
                     return;
                 }
                 
@@ -455,6 +484,7 @@ var serial = {
                          bytesSent: 0,
                          error: error
                     });
+                    advance();
                     return;
                 }
                 
@@ -464,27 +494,9 @@ var serial = {
                 // fire callback
                 if (callback) callback(sendInfo);
 
-                // remove data for current transmission form the buffer
-                self.outputBuffer.shift();
-
-                // if there is any data in the queue fire send immediately, otherwise stop trasmitting
-                if (self.outputBuffer.length) {
-                    // keep the buffer withing reasonable limits
-                    if (self.outputBuffer.length > 100) {
-                        var counter = 0;
-
-                        while (self.outputBuffer.length > 100) {
-                            self.outputBuffer.pop();
-                            counter++;
-                        }
-
-                        console.log(self.logHead + 'Send buffer overflowing, dropped: ' + counter + ' entries');
-                    }
-
-                    send();
-                } else {
-                    self.transmitting = false;
-                }
+                // remove data for current transmission form the buffer and
+                // keep the queue moving
+                advance();
             });
         }
 
