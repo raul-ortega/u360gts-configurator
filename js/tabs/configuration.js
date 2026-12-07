@@ -5,6 +5,9 @@ TABS.configuration = {
 TABS.configuration = {
     lastCommandDone: true
 };
+// commands sent through GTS.send(), pending their CLI echo, so the debug
+// capture can tell them apart from real firmware output
+TABS.configuration.pendingEchoes = [];
 TABS.configuration.initialize = function (callback) {
     var self = this;
     if (GUI.active_tab != 'configuration') {
@@ -60,6 +63,22 @@ TABS.configuration.initialize = function (callback) {
         $("#calibrate_pan").click(function () {
             GUI.calibrate_lock = true;
             self.calibratePan();
+        });
+
+        // --- debug mode: show the firmware calibration debug output in the log ---
+        chrome.storage.local.get('debugMode', function (result) {
+            GUI.debugModeEnabled = (result.debugMode === true);
+            $('#debugModeToggle').prop('checked', GUI.debugModeEnabled);
+            if (GUI.switcheries['debugModeToggle'])
+                // resync the widget to the stored state — setPosition() with
+                // a truthy argument would toggle it back off
+                GUI.switcheries['debugModeToggle'].setPosition(false);
+        });
+
+        $('#debugModeToggle').change(function () {
+            GUI.debugModeEnabled = $(this).prop('checked');
+            chrome.storage.local.set({'debugMode': GUI.debugModeEnabled});
+            GUI.log(i18n.getMessage(GUI.debugModeEnabled ? 'debugModeEnabled' : 'debugModeDisabled'));
         });
         
         GUI.content_ready(callback);
@@ -338,3 +357,66 @@ TABS.configuration.moveServo = function(servo,angle){
 		GTS.send(servo + ' ' + angle + '\n');
 	}		
 }
+
+/*
+ * Show the firmware debug output (the printf stream used by the compass
+ * and pan calibration code) in the GUI log.
+ *
+ * Called from GTS.read() for every received line while debug mode is
+ * enabled. The CLI leaves some noise on the line that must not be shown:
+ * the dangling prompt (cliPrompt() prints "\r\n# " with no trailing
+ * newline, so it prefixes the first line received after each command),
+ * the echo of the commands sent by the configurator, and the config
+ * dump/status lines the GUI already consumes through its own handlers.
+ */
+TABS.configuration.captureDebugLine = function (line) {
+
+    var text = line.replace(/[\r\n]+$/g, '');
+    var trimmed = text.replace(/^\s+|\s+$/g, '');
+
+    // strip the dangling CLI prompt fragment ("# "), if any
+    if (trimmed.charAt(0) === '#')
+        trimmed = trimmed.substring(1).replace(/^\s+/, '');
+
+    if (!trimmed)
+        return;
+
+    // echo of a command sent by the configurator itself
+    var echoIndex = TABS.configuration.pendingEchoes.indexOf(trimmed);
+    if (echoIndex !== -1) {
+        TABS.configuration.pendingEchoes.splice(echoIndex, 1);
+        return;
+    }
+
+    // CLI banner
+    if (trimmed.contains('Entering CLI Mode'))
+        return;
+
+    // known CLI dump headers (with the "#" prefix already stripped)
+    if (trimmed === 'dump configuration' || trimmed === 'version' || trimmed === 'serial' || trimmed === 'dump finished' || trimmed === 'status')
+        return;
+
+    // configuration dump lines ("param = value"), already reflected in the GUI fields
+    if (/^[A-Za-z_][A-Za-z0-9_]* = /.test(trimmed))
+        return;
+
+    // feature dump line ("Enabled: ...")
+    if (trimmed.contains('Enabled: '))
+        return;
+
+    // serial port dump lines ("serial 0 1 115200 ...")
+    if (/^serial \d/.test(trimmed))
+        return;
+
+    // status lines
+    if (trimmed.contains('System Uptime') || trimmed.contains('CPU Clock') || trimmed.contains('Cycle Time'))
+        return;
+
+    // firmware version banner
+    if (trimmed.contains('u360gts') || trimmed.contains('amv-open360tracker'))
+        return;
+
+    // everything else is real firmware output (calibration progress,
+    // results, servo moves, errors...): show it, escaped for the log HTML
+    GUI.log(trimmed.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'));
+};

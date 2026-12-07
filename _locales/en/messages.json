@@ -1826,6 +1826,18 @@
     "logActionShow": {
         "message": "Show Log"
     },
+    "logActionShowWindow": {
+        "message": "Open Log Window"
+    },
+    "logWindowTitle": {
+        "message": "Configurator Log"
+    },
+    "logWindowExport": {
+        "message": "Export"
+    },
+    "logWindowExported": {
+        "message": "Log exported to $1"
+    },
     "loggingAutomaticallyRetained": {
         "message": "Automatically loaded previous log file: \u003Cstrong>$1\u003C/strong>"
     },
@@ -3669,7 +3681,16 @@
         "message": "Offset (degrees)"
     },
     "configurationMagCalibrationStartedLogMessage": {
-        "message": "MAG calibración started"
+        "message": "MAG calibration started"
+    },
+    "configurationDebugMode": {
+        "message": "Debug mode"
+    },
+    "debugModeEnabled": {
+        "message": "Debug mode enabled: the firmware calibration output will be shown in this log"
+    },
+    "debugModeDisabled": {
+        "message": "Debug mode disabled"
     },
     "configurationPan": {
         "message": "PAN Servo"

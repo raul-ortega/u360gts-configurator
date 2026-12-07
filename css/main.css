@@ -540,6 +540,73 @@ input[type="number"]::-webkit-inner-spin-button {
     transition: all 0.3s;
 }
 
+#showlogwindow {
+    margin-left: 10px;
+}
+
+/* Floating log window (opened from the log switch bar) */
+#log-window {
+    display: none;
+    position: fixed;
+    left: 50px;
+    top: 50px;
+    width: 65%;
+    height: 70%;
+    min-width: 480px;
+    min-height: 240px;
+    background-color: #242424;
+    color: rgba(255, 255, 255, 0.60);
+    border: 1px solid silver;
+    border-radius: 5px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.6);
+    z-index: 10001;
+}
+
+#log-window-titlebar {
+    height: 34px;
+    padding: 0 8px;
+    background-color: #2e2e2e;
+    border-bottom: 1px solid silver;
+    border-radius: 4px 4px 0 0;
+    cursor: move;
+    -webkit-user-select: none;
+}
+
+#log-window-title {
+    float: left;
+    line-height: 34px;
+    font-family: 'open_sanssemibold', Arial;
+    font-size: 13px;
+    color: #ffffff;
+}
+
+#log-window-buttons {
+    float: right;
+}
+
+#log-window-buttons a.regular-button {
+    margin-top: 5px;
+    margin-bottom: 0;
+    margin-right: 0;
+    margin-left: 6px;
+    line-height: 24px;
+    font-size: 11px;
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+#log-window div.wrapper {
+    position: absolute;
+    top: 35px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow: auto;
+    padding: 5px 10px;
+    line-height: 21px;
+    -webkit-user-select: text;
+}
+
 .tab_container {
     float: left;
     height: calc(100% - 150px);

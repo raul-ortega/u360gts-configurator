@@ -1772,6 +1772,18 @@
     "logActionShow": {
         "message": "Mostrar registro"
     },
+    "logActionShowWindow": {
+        "message": "Abrir ventana de registro"
+    },
+    "logWindowTitle": {
+        "message": "Registro del configurador"
+    },
+    "logWindowExport": {
+        "message": "Exportar"
+    },
+    "logWindowExported": {
+        "message": "Registro exportado a $1"
+    },
     "loggingAutomaticallyRetained": {
         "message": "Cargado automáticamente archivo previo de registro: \u003Cstrong>$1\u003C/strong>"
     },
@@ -3609,6 +3621,15 @@
     },
     "configurationMagCalibrationStartedLogMessage": {
         "message": "Iniciando la calibración del MAG"
+    },
+    "configurationDebugMode": {
+        "message": "Modo debug"
+    },
+    "debugModeEnabled": {
+        "message": "Modo debug activado: la salida de calibración del firmware se mostrará en este log"
+    },
+    "debugModeDisabled": {
+        "message": "Modo debug desactivado"
     },
     "configurationPan": {
         "message": "Servo PAN"

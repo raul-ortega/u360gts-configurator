@@ -230,8 +230,16 @@ GUI_control.prototype.log = function (message) {
             date,
             ' @ ' + time
             );
-    $('div.wrapper', command_log).append('<p>' + formattedDate + ' -- ' + message + '</p>');
+    var entry = $('<p>' + formattedDate + ' -- ' + message + '</p>');
+    $('div.wrapper', command_log).append(entry.clone());
     command_log.scrollTop($('div.wrapper', command_log).height());
+
+    // mirror the entry into the floating log window, if present
+    var float_wrapper = $('#log-window div.wrapper');
+    if (float_wrapper.length) {
+        float_wrapper.append(entry);
+        float_wrapper.prop('scrollTop', float_wrapper.prop('scrollHeight'));
+    }
 };
 
 // Method is called every time a valid tab change event is received

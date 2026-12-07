@@ -60,6 +60,113 @@ s.send(Buffer.from('RRR'), 9876, '192.168.1.1');
         }
     });
 
+    // preload the persisted debug mode so the firmware debug capture works
+    // even before the Configuration tab (where the toggle lives) is opened
+    chrome.storage.local.get('debugMode', function (result) {
+        GUI.debugModeEnabled = (result.debugMode === true);
+    });
+
+    // --- floating log window (opened from the log switch bar) ---
+    $('#showlogwindow').click(function () {
+        // sync a fresh copy of the docked log into the window
+        $('#log-window div.wrapper').html($('#log div.wrapper').html());
+        $('#log-window').show();
+        // center it the first time it is opened
+        if (!$('#log-window').data('positioned')) {
+            $('#log-window').css({
+                left: Math.max(10, (window.innerWidth - $('#log-window').outerWidth()) / 2),
+                top: Math.max(10, (window.innerHeight - $('#log-window').outerHeight()) / 2)
+            });
+            $('#log-window').data('positioned', true);
+        }
+        var wrapper = $('#log-window div.wrapper');
+        wrapper.prop('scrollTop', wrapper.prop('scrollHeight'));
+        return false;
+    });
+
+    $('#log-window-close').click(function () {
+        $('#log-window').hide();
+        return false;
+    });
+
+    $(document).on('keyup', function (e) {
+        if (e.keyCode == 27 && $('#log-window').is(':visible'))
+            $('#log-window').hide();
+    });
+
+    $('#log-window-export').click(function () {
+        // export the docked (canonical) log as plain text, one entry per line
+        var lines = [];
+        $('#log div.wrapper p').each(function () {
+            lines.push($(this).text());
+        });
+
+        var filename = generateFilename('log', 'txt');
+        var accepts = [{
+            extensions: ['txt'],
+        }];
+
+        chrome.fileSystem.chooseEntry({type: 'saveFile', suggestedName: filename, accepts: accepts}, function (entry) {
+            if (chrome.runtime.lastError) {
+                console.error(chrome.runtime.lastError.message);
+                return;
+            }
+
+            if (!entry) {
+                console.log('No file selected');
+                return;
+            }
+
+            entry.createWriter(function (writer) {
+                writer.onerror = function () {
+                    console.error('Failed to write file');
+                };
+
+                writer.onwriteend = function () {
+                    if (writer.length === 0) {
+                        writer.write(new Blob([lines.join('\n') + '\n'], {type: 'text/plain'}));
+                        GUI.log(i18n.getMessage('logWindowExported', [filename]));
+                    } else {
+                        console.log('write complete');
+                    }
+                };
+
+                writer.truncate(0);
+            }, function () {
+                console.error('Failed to get file writer');
+            });
+        });
+
+        return false;
+    });
+
+    // drag the floating window by its title bar (buttons excluded)
+    (function () {
+        var dragging = false;
+        var offsetX = 0;
+        var offsetY = 0;
+        var win = $('#log-window');
+
+        $('#log-window-titlebar').on('mousedown', function (e) {
+            if ($(e.target).closest('a').length)
+                return;
+            dragging = true;
+            offsetX = e.pageX - win.offset().left;
+            offsetY = e.pageY - win.offset().top;
+            e.preventDefault();
+        });
+
+        $(document).on('mousemove', function (e) {
+            if (!dragging)
+                return;
+            win.offset({left: e.pageX - offsetX, top: e.pageY - offsetY});
+        });
+
+        $(document).on('mouseup', function () {
+            dragging = false;
+        });
+    })();
+
     // log webgl capability
     // it would seem the webgl "enabling" through advanced settings will be ignored in the future
     // and webgl will be supported if gpu supports it by default (canary 40.0.2175.0), keep an eye on this one

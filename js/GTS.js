@@ -98,6 +98,13 @@ var GTS = {
                 }
             }
 
+            // ------- DEBUG: forward the firmware debug output to the log ------- //
+            // (printf stream of the compass/pan calibration code etc.; only when
+            // debug mode is enabled, filtering out the CLI's own noise)
+            if (GUI.debugModeEnabled) {
+                TABS.configuration.captureDebugLine(line);
+            }
+
             // ------- --------------------- ----------- //
 
             this.lineBuffer = this.lineBuffer.substr(index + 1);
@@ -115,6 +122,18 @@ var GTS = {
 
     },
     send: function (line, callback, showOnConsole) {
+
+        // remember the lines we send so the CLI echo of our own commands
+        // can be filtered out of the debug capture (the firmware echoes
+        // every received character back)
+        line.split('\n').forEach(function (sentLine) {
+            sentLine = sentLine.replace(/^\s+|\s+$/g, '');
+            if (!sentLine)
+                return;
+            TABS.configuration.pendingEchoes.push(sentLine);
+        });
+        if (TABS.configuration.pendingEchoes.length > 100)
+            TABS.configuration.pendingEchoes.splice(0, TABS.configuration.pendingEchoes.length - 100);
 
         var bufferOut = new ArrayBuffer(line.length);
         var bufView = new Uint8Array(bufferOut);
