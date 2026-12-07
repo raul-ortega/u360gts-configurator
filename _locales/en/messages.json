@@ -801,19 +801,19 @@
         "message": "u360gts documentation is available in Markdown and PDF formats.\u003Cbr />\u003Cbr />"
     },
     "defaultDocumentation1": {
-        "message": "The wiki is a great resource for information, it can be found \u003Ca href=\"https://github.com/raul-ortega/u360gts/blob/master/wiki/index.md\" target=\"_blank\">here\u003C/a>."
+        "message": "The wiki is a great resource for information, it can be found \u003Ca href=\"https://github.com/raul-ortega/u360gts/blob/master/docs/README.md\" target=\"_blank\">here\u003C/a>."
     },
     "defaultDocumentation2": {
         "message": "The release notes for the firmware can be read at github releases page, \u003Ca href=\"https://github.com/raul-ortega/u360gts/releases\" target=\"_blank\">here\u003C/a>."
     },
     "defaultDocumentation3": {
-        "message": "The wiring schematics appropriate to the board can be read at github wiring schematics page, \u003Ca href=\"https://github.com/raul-ortega/u360gts/blob/master/wiki/install-wiring-schematics.md\" target=\"_blank\">here\u003C/a>."
+        "message": "The wiring schematics appropriate to the board can be read at github wiring schematics page, \u003Ca href=\"https://github.com/raul-ortega/u360gts/blob/master/docs/install-wiring-schematics.md\" target=\"_blank\">here\u003C/a>."
     },
     "defaultDocumentation4": {
         "message": "The official 3D printted frame stl files can be found \u003Ca href=\"https://www.thingiverse.com/thing:3203850\" target=\"_blank\">here\u003C/a>."
     },
 	"defaultDocumentation5": {
-        "message": "The full list of commponets can be found \u003Ca href=\"https://github.com/raul-ortega/u360gts/blob/master/wiki/hardware-list-of-components.md\" target=\"_blank\">here\u003C/a>."
+        "message": "The full list of components can be found \u003Ca href=\"https://github.com/raul-ortega/u360gts/blob/master/docs/hardware-list-of-components.md\" target=\"_blank\">here\u003C/a>."
     },
     "defaultDocumentationHead": {
         "message": "Documentation / Manual"
@@ -834,13 +834,13 @@
         "message": "For support please search the forums/wiki first or contact your vendor.\u003Cbr />\u003Cbr />"
     },
     "defaultSupport1": {
-        "message": "\u003Ca href=\"https://github.com/raul-ortega/u360gts/blob/master/wiki/index.md\" target=\"_blank\">u360gts Wiki\u003C/a>"
+        "message": "\u003Ca href=\"https://github.com/raul-ortega/u360gts/blob/master/docs/README.md\" target=\"_blank\">u360gts Wiki\u003C/a>"
     },
     "defaultSupport2": {
         "message": "\u003Ca href=\"https://www.facebook.com/groups/u360gts\" target=\"_blank\">u360gts Facebook Group\u003C/a>"
     },
     "defaultSupport3": {
-        "message": "\u003Ca href=\"https://www.zonafpv.com/foro/estacion-de-tierra/u360gts-seguidor-de-antena-de-rotacion-continua-360o\" target=\"_blank\">ZONA FPV Spanish Community Forum\u003C/a>"
+        "message": "\u003Ca href=\"https://www.zonafpv.com/\" target=\"_blank\">ZONA FPV Spanish Community Forum\u003C/a>"
     },
     "defaultSupport4": {
         "message": "\u003Ca href=\"https://github.com/raul-ortega/u360gts\" target=\"_blank\">u360gts GitHub Repository\u003C/a>"
