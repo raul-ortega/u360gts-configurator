@@ -169,24 +169,19 @@ LogoManager.openImage = function () {
                 resolve();
             });
         };
-        var dialogOptions = {
-            type: 'openFile',
-            accepts: this.acceptFileTypes
-        };
-        chrome.fileSystem.chooseEntry(dialogOptions, fileEntry => {
-            if (chrome.runtime.lastError) {
-                console.error(chrome.runtime.lastError.message);
-                return;
+        fileDialogOpenPath({
+            accepts: this.acceptFileTypes,
+            onPath: path => {
+                // load and validate selected image
+                var img = new Image();
+                img.onload = () => {
+                    validateImage(img)
+                        .then(() => resolve(img))
+                        .catch(error => reject(error));
+                };
+                img.onerror = error => reject(error);
+                img.src = "file://" + path;
             }
-            // load and validate selected image
-            var img = new Image();
-            img.onload = () => {
-                validateImage(img)
-                    .then(() => resolve(img))
-                    .catch(error => reject(error));
-            };
-            img.onerror = error => reject(error);
-            fileEntry.file(file => img.src = "file://" + file.path);
         });
     });
 };
