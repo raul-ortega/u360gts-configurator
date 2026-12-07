@@ -529,7 +529,8 @@ function notifyOutdatedVersion(releaseData) {
             $('.dialogConfiguratorUpdate-websitebtn').click(function () {
                 dialog.close();
 
-                window.open(versions[0].html_url, '_blank');
+                if (!openUrlInBrowser(versions[0].html_url))
+                    window.open(versions[0].html_url, '_blank');
             });
 
             dialog.showModal();
@@ -665,7 +666,26 @@ function getManifestVersion(manifest) {
     return version;
 }
 
+// Open a URL in the system's default browser. Returns false when no nw
+// shell is available (legacy chrome app runtime), so the caller can fall
+// back to whatever the runtime does by default.
+function openUrlInBrowser(url) {
+    try {
+        require('nw.gui').Shell.openExternal(url);
+        return true;
+    } catch (ex) {
+        return false;
+    }
+}
+
 function openNewWindowsInExternalBrowser() {
+    // Intercept clicks on external links first -- this works regardless of
+    // the window context (see the comment in the catch below)
+    $(document).on('click', 'a[href^="http"]', function (e) {
+        if (openUrlInBrowser(this.href))
+            e.preventDefault();
+    });
+
     try {
         var gui = require('nw.gui');
 
@@ -678,7 +698,15 @@ function openNewWindowsInExternalBrowser() {
             policy.ignore();
         });
     } catch (ex) {
-        console.log("require does not exist, maybe inside chrome");
+        // In nw.js the visible window is created by eventPage.js via
+        // chrome.app.window.create(), and gui.Window.get() throws "No
+        // current window" there (verified on nw.js 0.80 / Chromium 117),
+        // so this handler never gets registered -- that is why the
+        // target="_blank" links used to open blank in-app windows. The
+        // click interceptor above covers the links either way; the
+        // registration is kept as a best effort for runtimes where the
+        // window object is available.
+        console.log("new-win-policy not available: " + ex.message);
     }
 }
 
