@@ -1148,6 +1148,21 @@
     "featureVTX": {
         "message": "Video Transmitter"
     },
+    "fileDialogSaved": {
+        "message": "Saved to $1"
+    },
+    "filePathDialogHint": {
+        "message": "The file picker dialog is not available in this runtime. Enter the full path of the file:"
+    },
+    "filePathDialogNotFound": {
+        "message": "File not found: $1"
+    },
+    "filePathDialogOpen": {
+        "message": "Open"
+    },
+    "filePathDialogTitle": {
+        "message": "Open file"
+    },
     "firmwareFlasherBaudRate": {
         "message": "Baud Rate"
     },

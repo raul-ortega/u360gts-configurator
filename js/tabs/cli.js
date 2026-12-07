@@ -61,47 +61,23 @@ TABS.cli.initialize = function (callback) {
 
         $('.tab-cli .save').click(function () {
 
-            var prefix = 'cli';
-            var suffix = 'txt';
+            var filename = generateFilename('cli', 'txt');
 
-            var filename = generateFilename(prefix, suffix);
+            var historyToSave = self.outputHistory;
+            // removing undesired lines
+            historyToSave = historyToSave.replace("Entering CLI Mode, type 'exit' to return, or 'help'" + '\r', '');
+            historyToSave = historyToSave.replace('dump' + '\r','');
+            historyToSave = historyToSave.replace("Entering CLI Mode, type 'exit' to return, or 'help'" + '\r' + 'dump' + '\r','');
 
-            var accepts = [{
-                    extensions: [suffix],
-                }];
-
-            chrome.fileSystem.chooseEntry({type: 'saveFile', suggestedName: filename, accepts: accepts}, function (entry) {
-                if (chrome.runtime.lastError) {
-                    console.error(chrome.runtime.lastError.message);
-                    return;
+            fileDialogSave({
+                suggestedName: filename,
+                accepts: [{
+                    extensions: ['txt'],
+                }],
+                content: historyToSave,
+                onSaved: function (path) {
+                    GUI.log(i18n.getMessage('fileDialogSaved', [path]));
                 }
-
-                if (!entry) {
-                    console.log('No file selected');
-                    return;
-                }
-
-                entry.createWriter(function (writer) {
-                    writer.onerror = function () {
-                        console.error('Failed to write file');
-                    };
-
-                    writer.onwriteend = function () {
-                        if (writer.length === 0) {
-							var historyToSave = self.outputHistory;
-							// removing undesired lines
-							historyToSave = historyToSave.replace("Entering CLI Mode, type 'exit' to return, or 'help'" + '\r', '');
-							historyToSave = historyToSave.replace('dump' + '\r','');
-                            writer.write(new Blob([historyToSave.replace("Entering CLI Mode, type 'exit' to return, or 'help'" + '\r' + 'dump' + '\r','')], {type: 'text/plain'}));
-                        } else {
-                            console.log('write complete');
-                        }
-                    };
-
-                    writer.truncate(0);
-                }, function () {
-                    console.error('Failed to get file writer');
-                });
             });
         });
         $('.tab-cli .load').click(function () {
@@ -383,72 +359,25 @@ TABS.cli.cleanup = function (callback) {
 };
 
 TABS.cli.restoreConfig = function(callback) {
-    var chosenFileEntry = null;
+    fileDialogOpenText({
+        accepts: [{
+            extensions: ['txt']
+        }],
+        onOpened: function (content) {
+            if (content.length > 1048576) { // 1 MB
+                console.log('File limit (1 MB) exceeded, aborting');
+                return;
+            }
 
-    var accepts = [{
-        extensions: ['txt']
-    }];
+            var textarea = $('.tab-cli textarea');
+            textarea.val(content + '\r' + 'save' + '\r');
 
-    // load up the file
-    chrome.fileSystem.chooseEntry({type: 'openFile', accepts: accepts}, function (fileEntry) {
-        if (chrome.runtime.lastError) {
-            console.error(chrome.runtime.lastError.message);
-            return;
+            var textareaEvent = jQuery.Event("keypress");
+            textareaEvent.which = carriageReturnCode; // # Some key code value
+            textarea.trigger(textareaEvent);
+        },
+        onError: function (message) {
+            console.error(message);
         }
-
-        if (!fileEntry) {
-            console.log('No file selected, restore aborted.');
-            return;
-        }
-
-        chosenFileEntry = fileEntry;
-
-        // echo/console log path specified
-        chrome.fileSystem.getDisplayPath(chosenFileEntry, function (path) {
-            console.log('Restore file path: ' + path);
-        });
-
-        // read contents into variable
-        chosenFileEntry.file(function (file) {
-            var reader = new FileReader();
-
-            reader.onprogress = function (e) {
-                if (e.total > 1048576) { // 1 MB
-                    // dont allow reading files bigger then 1 MB
-                    console.log('File limit (1 MB) exceeded, aborting');
-                    reader.abort();
-                }
-            };
-
-            reader.onloadend = function (e) {
-                if (e.total != 0 && e.total == e.loaded) {
-                    console.log('Read SUCCESSFUL');
-					var textarea = $('.tab-cli textarea');
-                    try { // check if string provided is a valid JSON
-					    textarea.val(e.target.result + '\r' + 'save' + '\r');
-						var textareaEvent = jQuery.Event("keypress");
-						textareaEvent.which = carriageReturnCode; // # Some key code value
-						$('.tab-cli textarea').trigger(textareaEvent);
-                    } catch (e) {
-                        // data provided != valid json object
-                        $('.tab-cli textarea').val('Data provided not valid, restore aborted.');
-
-                        return;
-                    }
-
-                    /*// validate
-                    if (typeof generatedBy !== 'undefined' && compareVersions(generatedBy,backupFileMinVersionAccepted)) {
-                                                
-                        uploadConfiguration(configuration);
-                        
-                    } else {
-                        $('#cli-receiver').html('Configuration file version not accepted, restore aborted.');
-                    }*/
-                    
-                }
-            };
-
-            reader.readAsText(file);
-        });
     });
 };

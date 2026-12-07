@@ -1127,6 +1127,21 @@
     "featureVTX": {
         "message": "Transmisor de Vídeo"
     },
+    "fileDialogSaved": {
+        "message": "Guardado en $1"
+    },
+    "filePathDialogHint": {
+        "message": "El diálogo de selección de ficheros no está disponible en este runtime. Introduce la ruta completa del fichero:"
+    },
+    "filePathDialogNotFound": {
+        "message": "Fichero no encontrado: $1"
+    },
+    "filePathDialogOpen": {
+        "message": "Abrir"
+    },
+    "filePathDialogTitle": {
+        "message": "Abrir fichero"
+    },
     "firmwareFlasherBaudRate": {
         "message": "Velocidad de Transmisión"
     },
