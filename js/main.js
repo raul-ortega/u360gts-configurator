@@ -149,68 +149,20 @@ s.send(Buffer.from('RRR'), 9876, '192.168.1.1');
 
         var filename = generateFilename('log', 'txt');
 
-        // The official builds run on nw.js, whose chrome.fileSystem
-        // implementation never shows the save dialog (chooseEntry() fails
-        // right away without any user interaction), so the export used to do
-        // nothing at all. nw.js renderers have Node integration, so write the
-        // file straight to the Downloads folder and report the full path in
-        // the log. The chooseEntry() path below is kept for the legacy chrome
-        // app runtime (no Node integration there).
-        var nodeFs = null;
-        try {
-            nodeFs = require('fs');
-        } catch (ex) {
-            // not running on nw.js
-        }
-
-        if (nodeFs) {
-            var nodePath = require('path');
-            var nodeOs = require('os');
-            var target = nodePath.join(nodeOs.homedir(), 'Downloads', filename);
-
-            try {
-                nodeFs.writeFileSync(target, lines.join('\n') + '\n');
-                GUI.log(i18n.getMessage('logWindowExported', [target]));
-            } catch (ex) {
-                GUI.log(i18n.getMessage('logWindowExportFailed', [ex.message]));
+        // ask where to save: native dialog where available (zenity on Linux,
+        // chooseEntry on the other platforms), ~/Downloads as the last resort
+        fileDialogSave({
+            suggestedName: filename,
+            accepts: [{
+                extensions: ['txt'],
+            }],
+            content: lines.join('\n') + '\n',
+            onSaved: function (path) {
+                GUI.log(i18n.getMessage('logWindowExported', [path]));
+            },
+            onError: function (message) {
+                GUI.log(i18n.getMessage('logWindowExportFailed', [message]));
             }
-
-            return false;
-        }
-
-        var accepts = [{
-            extensions: ['txt'],
-        }];
-
-        chrome.fileSystem.chooseEntry({type: 'saveFile', suggestedName: filename, accepts: accepts}, function (entry) {
-            if (chrome.runtime.lastError) {
-                console.error(chrome.runtime.lastError.message);
-                return;
-            }
-
-            if (!entry) {
-                console.log('No file selected');
-                return;
-            }
-
-            entry.createWriter(function (writer) {
-                writer.onerror = function () {
-                    console.error('Failed to write file');
-                };
-
-                writer.onwriteend = function () {
-                    if (writer.length === 0) {
-                        writer.write(new Blob([lines.join('\n') + '\n'], {type: 'text/plain'}));
-                        GUI.log(i18n.getMessage('logWindowExported', [filename]));
-                    } else {
-                        console.log('write complete');
-                    }
-                };
-
-                writer.truncate(0);
-            }, function () {
-                console.error('Failed to get file writer');
-            });
         });
 
         return false;
@@ -638,6 +590,9 @@ function generateFilename(prefix, suffix) {
     if (CONFIG) {
         if (CONFIG.targetName) {
             filename = CONFIG.targetName + '_' + filename;
+        }
+        if (CONFIG.firmwareVersion) {
+            filename = CONFIG.firmwareVersion + '_' + filename;
         }
         if (CONFIG.firmwareName) {
             filename = CONFIG.firmwareName + '_' + filename;
