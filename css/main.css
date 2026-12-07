@@ -544,7 +544,18 @@ input[type="number"]::-webkit-inner-spin-button {
     margin-left: 10px;
 }
 
-/* Floating log window (opened from the log switch bar) */
+/* Floating log window (modal; opened from the log switch bar) */
+#log-window-backdrop {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 10000;
+}
+
 #log-window {
     display: none;
     position: fixed;
@@ -560,6 +571,11 @@ input[type="number"]::-webkit-inner-spin-button {
     border-radius: 5px;
     box-shadow: 0 5px 25px rgba(0, 0, 0, 0.6);
     z-index: 10001;
+}
+
+/* the window receives the focus programmatically; no focus ring needed */
+#log-window:focus {
+    outline: none;
 }
 
 #log-window-titlebar {

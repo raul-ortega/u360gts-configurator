@@ -66,10 +66,15 @@ s.send(Buffer.from('RRR'), 9876, '192.168.1.1');
         GUI.debugModeEnabled = (result.debugMode === true);
     });
 
-    // --- floating log window (opened from the log switch bar) ---
-    $('#showlogwindow').click(function () {
+    // --- floating log window (modal; opened from the log switch bar) ---
+    // element that had the focus before the window was opened, so it can be
+    // handed back to the configurator when the window closes
+    var logWindowPreviousFocus = null;
+
+    function openLogWindow() {
         // sync a fresh copy of the docked log into the window
         $('#log-window div.wrapper').html($('#log div.wrapper').html());
+        $('#log-window-backdrop').show();
         $('#log-window').show();
         // center it the first time it is opened
         if (!$('#log-window').data('positioned')) {
@@ -81,17 +86,58 @@ s.send(Buffer.from('RRR'), 9876, '192.168.1.1');
         }
         var wrapper = $('#log-window div.wrapper');
         wrapper.prop('scrollTop', wrapper.prop('scrollHeight'));
+        // modal behaviour: remember where the focus was and move it into the
+        // window (the backdrop blocks the mouse, this takes the keyboard)
+        var active = document.activeElement;
+        if (active && active !== document.body &&
+                !$.contains(document.getElementById('log-window'), active))
+            logWindowPreviousFocus = active;
+        document.getElementById('log-window').focus();
+    }
+
+    function closeLogWindow() {
+        $('#log-window').hide();
+        $('#log-window-backdrop').hide();
+        // give the focus back to the configurator
+        if (logWindowPreviousFocus && document.contains(logWindowPreviousFocus))
+            logWindowPreviousFocus.focus();
+        else
+            document.body.focus();
+        logWindowPreviousFocus = null;
+    }
+
+    $('#showlogwindow').click(function () {
+        openLogWindow();
         return false;
     });
 
     $('#log-window-close').click(function () {
-        $('#log-window').hide();
+        closeLogWindow();
         return false;
     });
 
     $(document).on('keyup', function (e) {
         if (e.keyCode == 27 && $('#log-window').is(':visible'))
-            $('#log-window').hide();
+            closeLogWindow();
+    });
+
+    // keep the Tab navigation inside the modal window while it is open
+    $(document).on('keydown', '#log-window', function (e) {
+        if (e.keyCode != 9)
+            return;
+        var focusables = $('#log-window').find('a[href], [tabindex="0"]').get();
+        if (!focusables.length)
+            return;
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        var active = document.activeElement;
+        if (e.shiftKey && active === first) {
+            last.focus();
+            e.preventDefault();
+        } else if (!e.shiftKey && active === last) {
+            first.focus();
+            e.preventDefault();
+        }
     });
 
     $('#log-window-export').click(function () {

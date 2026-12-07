@@ -258,7 +258,9 @@
             </div>
         </dialog>
 
-        <div id="log-window">
+        <div id="log-window-backdrop"></div>
+
+        <div id="log-window" tabindex="-1">
             <div id="log-window-titlebar">
                 <span id="log-window-title" i18n="logWindowTitle"></span>
                 <div id="log-window-buttons">
@@ -266,7 +268,7 @@
                     <a href="#" id="log-window-close" class="regular-button" i18n="close"></a>
                 </div>
             </div>
-            <div class="wrapper"></div>
+            <div class="wrapper" tabindex="0"></div>
         </div>
     </body>
 </html>
