@@ -1130,6 +1130,9 @@
     "fileDialogSaved": {
         "message": "Guardado en $1"
     },
+    "fileDialogSaveTitle": {
+        "message": "Guardar fichero"
+    },
     "filePathDialogHint": {
         "message": "El diálogo de selección de ficheros no está disponible en este runtime. Introduce la ruta completa del fichero:"
     },

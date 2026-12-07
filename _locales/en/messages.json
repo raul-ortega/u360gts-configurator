@@ -1151,6 +1151,9 @@
     "fileDialogSaved": {
         "message": "Saved to $1"
     },
+    "fileDialogSaveTitle": {
+        "message": "Save file"
+    },
     "filePathDialogHint": {
         "message": "The file picker dialog is not available in this runtime. Enter the full path of the file:"
     },

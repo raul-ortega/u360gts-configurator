@@ -12,10 +12,15 @@
  * These helpers try chooseEntry() first, so runtimes and platforms where
  * the native dialog works keep it. When the callback comes back with no
  * entry almost immediately -- the signature of a dialog that never
- * opened -- they fall back to Node fs (available in every nw.js
- * renderer): saving writes straight to ~/Downloads and opening asks for
- * the path in an in-app dialog. The chooseEntry() flow is kept as-is for
- * the legacy chrome app runtime (no Node integration there).
+ * opened -- they fall back, in order:
+ *
+ *  1. zenity (Linux desktops): spawn the desktop's GTK file picker and
+ *     read the chosen path from its stdout -- a real native dialog.
+ *  2. Node fs (available in every nw.js renderer): saving writes to
+ *     ~/Downloads, opening asks for the path in an in-app dialog.
+ *
+ * The chooseEntry() flow is kept as-is for the legacy chrome app runtime
+ * (no Node integration there).
  */
 
 // a real dialog can't be dismissed by the user in a few ms; a callback
@@ -37,6 +42,121 @@ function fileDialogDownloadsDir(nodeFs) {
     return dir;
 }
 
+/* ------------------------------------------------------------------ *
+ * zenity: the desktop's own file picker (Linux only)
+ *
+ * nw.js has no dialog API of its own, and on some Linux setups its
+ * Chromium dialog layer dies inside xdg-desktop-portal. zenity ships
+ * with most desktop Linux installs and draws a real GTK file picker;
+ * we spawn it and read the chosen path from its stdout. When zenity is
+ * not installed (or fails to start) the callers fall through to the
+ * Node fs fallbacks.
+ * ------------------------------------------------------------------ */
+
+function fileDialogZenityFilter(accepts) {
+    var filters = [];
+
+    if (accepts && accepts.length && accepts[0].extensions && accepts[0].extensions.length) {
+        var extensions = accepts[0].extensions;
+        var patterns = extensions.map(function (extension) {
+            return '*.' + extension;
+        }).join(' ');
+
+        filters.push('--file-filter=' + extensions.join('/').toUpperCase() +
+            ' files (' + patterns + ')|' + patterns);
+    }
+
+    filters.push('--file-filter=All files (*)|*');
+
+    return filters;
+}
+
+// i18n.getMessage() can come back empty while the app's message bundle is
+// still loading; zenity has sensible default titles, so just skip the flag
+function fileDialogZenityTitle(key) {
+    var message = i18n.getMessage(key);
+    return message ? ['--title=' + message] : [];
+}
+
+/**
+ * Run zenity and hand the chosen path over.
+ *
+ * onPath(path)    -- the user picked a file
+ * onUnavailable() -- zenity is missing or failed to run: fall through
+ * onCancelled()   -- the user cancelled: do nothing (optional)
+ */
+function fileDialogZenity(args, onPath, onUnavailable, onCancelled) {
+    if (process.platform !== 'linux') {
+        onUnavailable();
+        return;
+    }
+
+    var child;
+
+    try {
+        child = require('child_process').spawn('zenity', args);
+    } catch (ex) {
+        onUnavailable();
+        return;
+    }
+
+    var stdout = '';
+    var stderr = '';
+    var settled = false;
+
+    child.stdout.on('data', function (chunk) {
+        stdout += chunk;
+    });
+    child.stderr.on('data', function (chunk) {
+        stderr += chunk;
+    });
+
+    // zenity not installed / not executable: same as "unavailable"
+    child.on('error', function () {
+        if (!settled) {
+            settled = true;
+            onUnavailable();
+        }
+    });
+
+    child.on('close', function (code) {
+        if (settled)
+            return;
+        settled = true;
+
+        var chosenPath = stdout.replace(/^\s+|\s+$/g, '');
+
+        if (code === 0 && chosenPath) {
+            onPath(chosenPath);
+        } else if (code === 1 || code === 5) {
+            // cancelled / ESC: respect it, no fallback dialog
+            if (onCancelled)
+                onCancelled();
+        } else {
+            if (stderr)
+                console.error('zenity: ' + stderr);
+            onUnavailable();
+        }
+    });
+}
+
+/**
+ * Fallback for the "open" flows: native zenity picker first, in-app path
+ * dialog when zenity is not available. handOver(chosenPath) does the work.
+ */
+function fileDialogOpenWithFallback(nodeFs, accepts, handOver) {
+    fileDialogZenity(
+        ['--file-selection']
+            .concat(fileDialogZenityTitle('filePathDialogTitle'))
+            .concat(fileDialogZenityFilter(accepts)),
+        handOver,
+        function () {
+            fileDialogAskPath(handOver);
+        },
+        null
+    );
+}
+
 /**
  * Save text content to a file chosen by the user.
  *
@@ -47,15 +167,32 @@ function fileDialogSave(options) {
     var t0 = Date.now();
 
     var fallbackSave = function () {
-        try {
-            var target = require('path').join(fileDialogDownloadsDir(nodeFs), options.suggestedName);
-            nodeFs.writeFileSync(target, options.content);
-            if (options.onSaved)
-                options.onSaved(target);
-        } catch (ex) {
-            if (options.onError)
-                options.onError(ex.message);
-        }
+        var writeWithFs = function (target) {
+            try {
+                nodeFs.writeFileSync(target, options.content);
+                if (options.onSaved)
+                    options.onSaved(target);
+            } catch (ex) {
+                if (options.onError)
+                    options.onError(ex.message);
+            }
+        };
+
+        // real native picker first (Linux desktops with zenity), ~/Downloads
+        // as the last resort
+        fileDialogZenity(
+            ['--file-selection', '--save', '--confirm-overwrite']
+                .concat(fileDialogZenityTitle('fileDialogSaveTitle'))
+                .concat(['--filename=' + options.suggestedName])
+                .concat(fileDialogZenityFilter(options.accepts)),
+            function (target) {
+                writeWithFs(target);
+            },
+            function () {
+                writeWithFs(require('path').join(fileDialogDownloadsDir(nodeFs), options.suggestedName));
+            },
+            null // user cancelled: do nothing
+        );
     };
 
     try {
@@ -125,22 +262,24 @@ function fileDialogOpenText(options) {
     var nodeFs = fileDialogNodeFs();
     var t0 = Date.now();
 
+    var handOver = function (chosenPath) {
+        try {
+            options.onOpened(nodeFs.readFileSync(chosenPath, 'utf8'), chosenPath);
+        } catch (ex) {
+            if (options.onError)
+                options.onError(ex.message);
+        }
+    };
+
     try {
         chrome.fileSystem.chooseEntry({
             type: 'openFile',
             accepts: options.accepts
         }, function (entry) {
             if (!entry && Date.now() - t0 < FILE_DIALOG_BROKEN_MS) {
-                // the dialog never opened (nw.js): ask for the path
+                // the dialog never opened (nw.js): zenity, then the path dialog
                 if (nodeFs) {
-                    fileDialogAskPath(function (chosenPath) {
-                        try {
-                            options.onOpened(nodeFs.readFileSync(chosenPath, 'utf8'), chosenPath);
-                        } catch (ex) {
-                            if (options.onError)
-                                options.onError(ex.message);
-                        }
-                    });
+                    fileDialogOpenWithFallback(nodeFs, options.accepts, handOver);
                     return;
                 }
                 console.error('No file selected');
@@ -174,14 +313,7 @@ function fileDialogOpenText(options) {
         });
     } catch (ex) {
         if (nodeFs) {
-            fileDialogAskPath(function (chosenPath) {
-                try {
-                    options.onOpened(nodeFs.readFileSync(chosenPath, 'utf8'), chosenPath);
-                } catch (ex2) {
-                    if (options.onError)
-                        options.onError(ex2.message);
-                }
-            });
+            fileDialogOpenWithFallback(nodeFs, options.accepts, handOver);
         } else {
             console.error(ex.message);
         }
@@ -205,8 +337,9 @@ function fileDialogOpenPath(options) {
             accepts: options.accepts
         }, function (entry) {
             if (!entry && Date.now() - t0 < FILE_DIALOG_BROKEN_MS) {
+                // the dialog never opened (nw.js): zenity, then the path dialog
                 if (nodeFs) {
-                    fileDialogAskPath(options.onPath);
+                    fileDialogOpenWithFallback(nodeFs, options.accepts, options.onPath);
                     return;
                 }
                 console.error('No file selected');
@@ -229,7 +362,7 @@ function fileDialogOpenPath(options) {
         });
     } catch (ex) {
         if (nodeFs) {
-            fileDialogAskPath(options.onPath);
+            fileDialogOpenWithFallback(nodeFs, options.accepts, options.onPath);
         } else {
             console.error(ex.message);
         }
