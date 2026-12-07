@@ -3720,6 +3720,9 @@
     "settingsDisplay": {
         "message": "Monitor"
     },
+    "settingsOledType": {
+        "message": "Tipo de OLED"
+    },
     "settingsGPS": {
         "message": "GPS Local"
     },
