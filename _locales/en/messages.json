@@ -3771,7 +3771,7 @@
         "message": "Maximum Allowed Angle (degrees)"
     },
     "featureDebug": {
-        "message": "Debug (Only exprets)"
+        "message": "Debug (Only experts)"
     },
     "featureEnabled": {
         "message": "Enabled"
