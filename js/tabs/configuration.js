@@ -116,7 +116,14 @@ TABS.configuration.loadData = function (data) {
             paramValue = paramValue.replace(/[\s\n\r]/g, '');
             paramValue = (paramValue === "ON" || paramValue === "1") ? true : false;
             $("#" + paramId).val(paramValue);
-            GUI.switcheries[paramId].setPosition(paramValue);
+            // switchery's setPosition() toggles the switch when called with a
+            // truthy argument (it models a user click), so set the checkbox
+            // state first and resync the widget without toggling — otherwise
+            // every dump flips the switch instead of reflecting the firmware
+            // value (the post-calibration re-dump unchecked both calibration
+            // switches that were already on)
+            $("#" + paramId).prop("checked", paramValue);
+            GUI.switcheries[paramId].setPosition(false);
         }
 
     });
@@ -129,7 +136,9 @@ TABS.configuration.loadData = function (data) {
             var param = paramId.slice(0, paramId.indexOf("-feature"));
             var paramValue = (data.contains(param)) ? true : false;
             $("#" + paramId).val(paramValue);
-            GUI.switcheries[paramId].setPosition(paramValue);
+            // same toggle trap as above: set the state, resync without toggling
+            $("#" + paramId).prop("checked", paramValue);
+            GUI.switcheries[paramId].setPosition(false);
         });
     }
 
