@@ -1838,6 +1838,9 @@
     "logWindowExported": {
         "message": "Log exported to $1"
     },
+    "logWindowExportFailed": {
+        "message": "Log export failed: $1"
+    },
     "loggingAutomaticallyRetained": {
         "message": "Automatically loaded previous log file: \u003Cstrong>$1\u003C/strong>"
     },

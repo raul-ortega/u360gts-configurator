@@ -1784,6 +1784,9 @@
     "logWindowExported": {
         "message": "Registro exportado a $1"
     },
+    "logWindowExportFailed": {
+        "message": "Error al exportar el registro: $1"
+    },
     "loggingAutomaticallyRetained": {
         "message": "Cargado automáticamente archivo previo de registro: \u003Cstrong>$1\u003C/strong>"
     },

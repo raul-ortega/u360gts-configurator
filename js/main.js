@@ -102,6 +102,36 @@ s.send(Buffer.from('RRR'), 9876, '192.168.1.1');
         });
 
         var filename = generateFilename('log', 'txt');
+
+        // The official builds run on nw.js, whose chrome.fileSystem
+        // implementation never shows the save dialog (chooseEntry() fails
+        // right away without any user interaction), so the export used to do
+        // nothing at all. nw.js renderers have Node integration, so write the
+        // file straight to the Downloads folder and report the full path in
+        // the log. The chooseEntry() path below is kept for the legacy chrome
+        // app runtime (no Node integration there).
+        var nodeFs = null;
+        try {
+            nodeFs = require('fs');
+        } catch (ex) {
+            // not running on nw.js
+        }
+
+        if (nodeFs) {
+            var nodePath = require('path');
+            var nodeOs = require('os');
+            var target = nodePath.join(nodeOs.homedir(), 'Downloads', filename);
+
+            try {
+                nodeFs.writeFileSync(target, lines.join('\n') + '\n');
+                GUI.log(i18n.getMessage('logWindowExported', [target]));
+            } catch (ex) {
+                GUI.log(i18n.getMessage('logWindowExportFailed', [ex.message]));
+            }
+
+            return false;
+        }
+
         var accepts = [{
             extensions: ['txt'],
         }];
