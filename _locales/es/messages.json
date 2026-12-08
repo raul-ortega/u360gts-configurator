@@ -3881,5 +3881,143 @@
     },
 	"settingsSave": {
         "message": "Guardar"
+    },
+	"configurationShowCalibCharts": {
+        "message": "Gráficas de calibración"
+    },
+	"calibWindowTitle": {
+        "message": "Gráficas de calibración"
+    },
+	"calibWindowExport": {
+        "message": "Exportar informe"
+    },
+	"calibWindowReset": {
+        "message": "Reiniciar"
+    },
+	"calibSectionAcquisition": {
+        "message": "Adquisición"
+    },
+	"calibSectionCorrection": {
+        "message": "Corrección"
+    },
+	"calibSectionSummary": {
+        "message": "Resumen y verificación"
+    },
+	"calibNoData": {
+        "message": "Aún no hay datos de calibración. Activa el modo debug y lanza una calibración de brújula."
+    },
+	"calibChartTrajectory": {
+        "message": "Trayectoria magnética (360°)"
+    },
+	"calibChartDa": {
+        "message": "Gate de ángulo: da por lectura"
+    },
+	"calibChartCumulative": {
+        "message": "Giro acumulado (abs vs neto)"
+    },
+	"calibChartDistance": {
+        "message": "Gate de distancia"
+    },
+	"calibChartCentered": {
+        "message": "Muestras centradas + elipse + círculo"
+    },
+	"calibChartCorrected": {
+        "message": "Muestras corregidas en el círculo"
+    },
+	"calibChartRadial": {
+        "message": "Dispersión radial antes/después"
+    },
+	"calibChartSoftIron": {
+        "message": "Acción de la matriz softIron"
+    },
+	"calibReadingN": {
+        "message": "Nº de lectura"
+    },
+	"calibAcceptedSample": {
+        "message": "Muestra aceptada"
+    },
+	"calibSample": {
+        "message": "Muestra"
+    },
+	"calibReadings": {
+        "message": "Lecturas"
+    },
+	"calibAccepted": {
+        "message": "Muestras aceptadas"
+    },
+	"calibAbsRotation": {
+        "message": "Giro absoluto"
+    },
+	"calibNetRotation": {
+        "message": "Giro neto"
+    },
+	"calibHardIron": {
+        "message": "Hard iron (magZero)"
+    },
+	"calibCircleRadius": {
+        "message": "Radio del círculo"
+    },
+	"calibGuard": {
+        "message": "Guarda (sd2<sd1)"
+    },
+	"calibGuardKeeps": {
+        "message": "mantiene matriz"
+    },
+	"calibGuardResets": {
+        "message": "resetearía a identidad"
+    },
+	"calibReportTitle": {
+        "message": "Informe de calibración magnética"
+    },
+	"calibReportDate": {
+        "message": "Fecha"
+    },
+	"calibReportBoard": {
+        "message": "Placa"
+    },
+	"calibReportFirmware": {
+        "message": "Firmware"
+    },
+	"calibReportSummary": {
+        "message": "Resumen"
+    },
+	"calibReportQuantity": {
+        "message": "Cantidad"
+    },
+	"calibReportValue": {
+        "message": "Valor"
+    },
+	"calibReportMaxError": {
+        "message": "Error máx"
+    },
+	"calibReportVerification": {
+        "message": "Verificación numérica"
+    },
+	"calibReportLog": {
+        "message": "Log de depuración"
+    },
+	"calibReportExported": {
+        "message": "Informe de calibración guardado en $1"
+    },
+	"calibReportExportFailed": {
+        "message": "Error al guardar el informe de calibración: $1"
+    },
+	"calibFigAcquisition": {
+        "message": "Adquisición"
+    },
+	"calibFigAcquisitionGate": {
+        "message": "Gate de aceptación"
+    },
+	"calibFigCumulative": {
+        "message": "Giro acumulado"
+    },
+	"calibFigCentered": {
+        "message": "Muestras centradas, elipse y círculo objetivo"
+    },
+	"calibFigCorrected": {
+        "message": "Muestras corregidas"
+    },
+	"calibFigRadial": {
+        "message": "Dispersión radial antes/después"
     }
 }

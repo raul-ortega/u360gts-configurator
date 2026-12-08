@@ -3941,5 +3941,143 @@
     },
 	"settingsSave": {
         "message": "Save"
+    },
+	"configurationShowCalibCharts": {
+        "message": "Calibration charts"
+    },
+	"calibWindowTitle": {
+        "message": "Calibration Charts"
+    },
+	"calibWindowExport": {
+        "message": "Export report"
+    },
+	"calibWindowReset": {
+        "message": "Reset"
+    },
+	"calibSectionAcquisition": {
+        "message": "Acquisition"
+    },
+	"calibSectionCorrection": {
+        "message": "Correction"
+    },
+	"calibSectionSummary": {
+        "message": "Summary & verification"
+    },
+	"calibNoData": {
+        "message": "No calibration data yet. Enable debug mode and run a mag calibration."
+    },
+	"calibChartTrajectory": {
+        "message": "Magnetic trajectory (360°)"
+    },
+	"calibChartDa": {
+        "message": "Angle gate: da per reading"
+    },
+	"calibChartCumulative": {
+        "message": "Cumulative rotation (abs vs net)"
+    },
+	"calibChartDistance": {
+        "message": "Distance gate"
+    },
+	"calibChartCentered": {
+        "message": "Centered samples + ellipse + circle"
+    },
+	"calibChartCorrected": {
+        "message": "Corrected samples on the circle"
+    },
+	"calibChartRadial": {
+        "message": "Radial spread before/after"
+    },
+	"calibChartSoftIron": {
+        "message": "softIron matrix action"
+    },
+	"calibReadingN": {
+        "message": "Reading #"
+    },
+	"calibAcceptedSample": {
+        "message": "Accepted sample"
+    },
+	"calibSample": {
+        "message": "Sample"
+    },
+	"calibReadings": {
+        "message": "Readings"
+    },
+	"calibAccepted": {
+        "message": "Accepted samples"
+    },
+	"calibAbsRotation": {
+        "message": "Absolute rotation"
+    },
+	"calibNetRotation": {
+        "message": "Net rotation"
+    },
+	"calibHardIron": {
+        "message": "Hard iron (magZero)"
+    },
+	"calibCircleRadius": {
+        "message": "Circle radius"
+    },
+	"calibGuard": {
+        "message": "Guard (sd2<sd1)"
+    },
+	"calibGuardKeeps": {
+        "message": "keeps matrix"
+    },
+	"calibGuardResets": {
+        "message": "would reset to identity"
+    },
+	"calibReportTitle": {
+        "message": "Magnetic calibration report"
+    },
+	"calibReportDate": {
+        "message": "Date"
+    },
+	"calibReportBoard": {
+        "message": "Board"
+    },
+	"calibReportFirmware": {
+        "message": "Firmware"
+    },
+	"calibReportSummary": {
+        "message": "Summary"
+    },
+	"calibReportQuantity": {
+        "message": "Quantity"
+    },
+	"calibReportValue": {
+        "message": "Value"
+    },
+	"calibReportMaxError": {
+        "message": "Max error"
+    },
+	"calibReportVerification": {
+        "message": "Numerical verification"
+    },
+	"calibReportLog": {
+        "message": "Raw debug log"
+    },
+	"calibReportExported": {
+        "message": "Calibration report saved to $1"
+    },
+	"calibReportExportFailed": {
+        "message": "Failed to save calibration report: $1"
+    },
+	"calibFigAcquisition": {
+        "message": "Acquisition"
+    },
+	"calibFigAcquisitionGate": {
+        "message": "Acceptance gate"
+    },
+	"calibFigCumulative": {
+        "message": "Cumulative rotation"
+    },
+	"calibFigCentered": {
+        "message": "Centered samples, ellipse and target circle"
+    },
+	"calibFigCorrected": {
+        "message": "Corrected samples"
+    },
+	"calibFigRadial": {
+        "message": "Radial spread before/after"
     }
 }

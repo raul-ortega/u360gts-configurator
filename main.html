@@ -57,6 +57,7 @@
 		<script type="text/javascript" src="./js/fc.js"></script>
         <script type="text/javascript" src="./js/GTS.js"></script>
         <script type="text/javascript" src="./js/gui.js"></script>
+        <script type="text/javascript" src="./js/calibrationCharts.js"></script>
         <script type="text/javascript" src="./js/huffman.js"></script>
         <script type="text/javascript" src="./js/default_huffman_tree.js"></script>
         <script type="text/javascript" src="./js/serial_backend.js"></script>
@@ -283,6 +284,37 @@
                 </div>
             </div>
             <div class="wrapper" tabindex="0"></div>
+        </div>
+
+        <div id="calib-window-backdrop"></div>
+
+        <div id="calib-window" tabindex="-1">
+            <div id="calib-window-titlebar">
+                <span id="calib-window-title" i18n="calibWindowTitle"></span>
+                <div id="calib-window-buttons">
+                    <a href="#" id="calib-window-export" class="regular-button" i18n="calibWindowExport"></a>
+                    <a href="#" id="calib-window-reset" class="regular-button" i18n="calibWindowReset"></a>
+                    <a href="#" id="calib-window-close" class="regular-button" i18n="close"></a>
+                </div>
+            </div>
+            <div id="calib-window-content" tabindex="0">
+                <div class="calib-section-title" i18n="calibSectionAcquisition"></div>
+                <div class="calib-grid">
+                    <div class="calib-chart" id="calib-chart-trajectory"></div>
+                    <div class="calib-chart" id="calib-chart-da"></div>
+                    <div class="calib-chart" id="calib-chart-cumulative"></div>
+                    <div class="calib-chart" id="calib-chart-distance"></div>
+                </div>
+                <div class="calib-section-title" i18n="calibSectionCorrection"></div>
+                <div class="calib-grid">
+                    <div class="calib-chart" id="calib-chart-centered"></div>
+                    <div class="calib-chart" id="calib-chart-corrected"></div>
+                    <div class="calib-chart" id="calib-chart-radial"></div>
+                    <div class="calib-chart" id="calib-chart-softiron"></div>
+                </div>
+                <div class="calib-section-title" i18n="calibSectionSummary"></div>
+                <div id="calib-summary"></div>
+            </div>
         </div>
     </body>
 </html>

@@ -302,6 +302,9 @@ TABS.configuration.calibratePan = function () {
 TABS.configuration.calibrateMag = function () {
     TABS.configuration.setCheckBox("mag_calibrated-checkbox", false);
     TABS.configuration.lastCommand = "calibrate mag";
+    // start a fresh charts model for this calibration run
+    if (typeof CalibCharts !== 'undefined')
+        CalibCharts.reset();
     GTS.send('calibrate mag\n');
     GUI.log(i18n.getMessage("configurationMagCalibrationStartedLogMessage"));
     GUI.interval_add("calibratemag_interval", function () {
@@ -417,6 +420,11 @@ TABS.configuration.captureDebugLine = function (line) {
         return;
 
     // everything else is real firmware output (calibration progress,
-    // results, servo moves, errors...): show it, escaped for the log HTML
+    // results, servo moves, errors...): feed it to the calibration charts
+    // model (which only keeps the calibration lines) and show it, escaped
+    // for the log HTML
+    if (typeof CalibCharts !== 'undefined')
+        CalibCharts.feedLine(trimmed);
+
     GUI.log(trimmed.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'));
 };

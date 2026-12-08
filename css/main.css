@@ -623,6 +623,139 @@ input[type="number"]::-webkit-inner-spin-button {
     -webkit-user-select: text;
 }
 
+/* Floating calibration charts window (modal) */
+#calib-window-backdrop {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 10000;
+}
+
+#calib-window {
+    display: none;
+    position: fixed;
+    left: 50px;
+    top: 30px;
+    width: 740px;
+    height: 88%;
+    min-width: 480px;
+    min-height: 320px;
+    background-color: #242424;
+    color: rgba(255, 255, 255, 0.85);
+    border: 1px solid silver;
+    border-radius: 5px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.6);
+    z-index: 10001;
+}
+
+#calib-window:focus {
+    outline: none;
+}
+
+#calib-window-titlebar {
+    height: 34px;
+    padding: 0 8px;
+    background-color: #2e2e2e;
+    border-bottom: 1px solid silver;
+    border-radius: 4px 4px 0 0;
+    cursor: move;
+    -webkit-user-select: none;
+}
+
+#calib-window-title {
+    float: left;
+    line-height: 34px;
+    font-family: 'open_sanssemibold', Arial;
+    font-size: 13px;
+    color: #ffffff;
+}
+
+#calib-window-buttons {
+    float: right;
+}
+
+#calib-window-buttons a.regular-button {
+    margin-top: 5px;
+    margin-bottom: 0;
+    margin-right: 0;
+    margin-left: 6px;
+    line-height: 24px;
+    font-size: 11px;
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+#calib-window-content {
+    position: absolute;
+    top: 35px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow: auto;
+    padding: 8px 12px 16px 12px;
+}
+
+.calib-section-title {
+    font-family: 'open_sanssemibold', Arial;
+    font-size: 13px;
+    color: #ffffff;
+    margin: 10px 0 6px 0;
+    border-bottom: 1px solid #444;
+    padding-bottom: 3px;
+}
+
+.calib-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.calib-chart {
+    background-color: #ffffff;
+    border: 1px solid #555;
+    border-radius: 4px;
+    padding: 2px;
+    line-height: 0;
+}
+
+.calib-chart svg {
+    display: block;
+}
+
+.calib-placeholder {
+    background-color: #2e2e2e;
+    color: rgba(255, 255, 255, 0.6);
+    border: 1px dashed #666;
+    border-radius: 4px;
+    padding: 14px;
+    font-size: 12px;
+    line-height: 1.4;
+    width: 100%;
+    text-align: center;
+}
+
+.calib-table {
+    border-collapse: collapse;
+    margin: 4px 0 10px 0;
+    font-size: 12px;
+    min-width: 320px;
+}
+
+.calib-table td, .calib-table th {
+    border: 1px solid #555;
+    padding: 3px 8px;
+    text-align: left;
+}
+
+.calib-table th {
+    background-color: #2e2e2e;
+    color: #ffffff;
+}
+
 .tab_container {
     float: left;
     height: calc(100% - 150px);
