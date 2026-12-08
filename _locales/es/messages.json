@@ -4019,5 +4019,29 @@
     },
 	"calibFigRadial": {
         "message": "Dispersión radial antes/después"
+    },
+	"calibWindowLoad": {
+        "message": "Cargar log"
+    },
+	"calibLogLoaded": {
+        "message": "Log de calibración cargado: $1 líneas"
+    },
+	"calibLogNoData": {
+        "message": "Ese archivo no contiene datos de calibración"
+    },
+	"calibLogLoadFailed": {
+        "message": "Error al cargar el log de calibración: $1"
+    },
+	"calibThMin": {
+        "message": "mín"
+    },
+	"calibThGlitch": {
+        "message": "glitch"
+    },
+	"calibThSuccess": {
+        "message": "éxito"
+    },
+	"calibThGate": {
+        "message": "puerta"
     }
 }

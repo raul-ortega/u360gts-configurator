@@ -169,6 +169,29 @@ var CalibCharts = (function () {
         markDirty();
     }
 
+    // prefix the configurator log adds to every entry ("2026-12-08  @ 10:47:50 -- ")
+    var RE_PREFIX = /^\s*\d{4}-\d{2}-\d{2}[^\n]*?--\s*/;
+
+    /*
+     * Load a whole log file (exported from the configurator log window or
+     * a raw firmware capture): strip the timestamp prefix when present and
+     * feed every line to the parser. Returns the number of calibration
+     * lines recognised.
+     */
+    function feedText(text) {
+        var lines = String(text).split(/\r?\n/);
+        var fed = 0;
+        for (var i = 0; i < lines.length; i++) {
+            if (!lines[i].trim())
+                continue;
+            var l = lines[i].replace(RE_PREFIX, '');
+            if (feedLine(l))
+                fed++;
+        }
+        markDirty();
+        return fed;
+    }
+
     function markDirty() {
         dirty = true;
         if (renderTimer === null) {
@@ -242,9 +265,19 @@ var CalibCharts = (function () {
     function T(key, fallback) {
         if (typeof i18n !== 'undefined' && i18n.getMessage) {
             var m = i18n.getMessage(key);
-            if (m) return m;
+            if (m && m !== key) return m;   // i18next returns the key when missing
         }
         return fallback;
+    }
+
+    // log a message in the GUI log, translated when the i18n key exists
+    function notice(key, fallback, args) {
+        var text = fallback;
+        if (typeof i18n !== 'undefined' && i18n.getMessage) {
+            var m = i18n.getMessage(key, args);
+            if (m && m !== key) text = m;
+        }
+        if (typeof GUI !== 'undefined' && GUI.log) GUI.log(text);
     }
 
     function buildReport(figures, meta) {
@@ -485,7 +518,7 @@ var CalibCharts = (function () {
         });
         return {title: T('calibChartDa', 'Angle gate: da per reading'), xlabel: T('calibReadingN', 'Reading #'), ylabel: 'da (°)',
                 points: pts, lines: [{pts: idx.map(function (i) { return [i, model.readings[i].da]; }), stroke: '#cccccc', width: 0.7}],
-                hlines: [{y: TH.angle_min, stroke: C.accepted, label: 'min 9°'}, {y: TH.glitch_max, stroke: C.rejected, label: 'glitch 90°'}]};
+                hlines: [{y: TH.angle_min, stroke: C.accepted, label: T('calibThMin', 'min') + ' 9°'}, {y: TH.glitch_max, stroke: C.rejected, label: T('calibThGlitch', 'glitch') + ' 90°'}]};
     }
 
     function chartCumulative() {
@@ -495,7 +528,7 @@ var CalibCharts = (function () {
                     {pts: ai.map(function (i) { return [i, model.accepted[i].sa]; }), stroke: C.data, width: 1.6},
                     {pts: ai.map(function (i) { return [i, model.accepted[i].ssa]; }), stroke: C.small, width: 1.6}
                 ],
-                hlines: [{y: TH.success, stroke: C.accepted, label: 'success 340°'}, {y: TH.gate_close, stroke: C.rejected, label: 'gate 380°'}]};
+                hlines: [{y: TH.success, stroke: C.accepted, label: T('calibThSuccess', 'success') + ' 340°'}, {y: TH.gate_close, stroke: C.rejected, label: T('calibThGate', 'gate') + ' 380°'}]};
     }
 
     function chartDistance() {
@@ -504,7 +537,7 @@ var CalibCharts = (function () {
         });
         return {title: T('calibChartDistance', 'Distance gate'), xlabel: T('calibReadingN', 'Reading #'), ylabel: 'dist',
                 points: pts, lines: [{pts: model.readings.map(function (r, i) { return [i, r.dist]; }), stroke: '#cccccc', width: 0.7}],
-                hlines: [{y: TH.dist_min, stroke: C.rejected, label: 'min 10'}]};
+                hlines: [{y: TH.dist_min, stroke: C.rejected, label: T('calibThMin', 'min') + ' 10'}]};
     }
 
     function chartCentered() {
@@ -731,6 +764,29 @@ var CalibCharts = (function () {
         if (resetBtn) resetBtn.addEventListener('click', function (e) { e.preventDefault(); reset(); renderCharts(); });
         var exportBtn = $('calib-window-export');
         if (exportBtn) exportBtn.addEventListener('click', function (e) { e.preventDefault(); exportReport(); });
+
+        // load a saved log file (exported from the log window or a raw
+        // firmware capture) and visualise it in the same charts
+        var loadBtn = $('calib-window-load');
+        if (loadBtn) loadBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            fileDialogOpenText({
+                accepts: [{extensions: ['txt', 'log', 'md']}],
+                onOpened: function (content) {
+                    reset();
+                    var fed = feedText(content);
+                    renderCharts();
+                    if (fed > 0)
+                        notice('calibLogLoaded', 'Calibration log loaded: ' + fed + ' lines', [fed]);
+                    else
+                        notice('calibLogNoData', 'No calibration data in that file');
+                },
+                onError: function (message) {
+                    notice('calibLogLoadFailed', 'Failed to load calibration log: ' + message, [message]);
+                }
+            });
+        });
+
         document.addEventListener('keyup', function (e) { if (e.keyCode == 27 && isOpen()) close(); });
 
         // drag the floating window by its title bar (buttons excluded),
@@ -759,6 +815,7 @@ var CalibCharts = (function () {
     // public API
     return {
         feedLine: feedLine,
+        feedText: feedText,
         reset: reset,
         verify: verify,
         buildReport: buildReport,

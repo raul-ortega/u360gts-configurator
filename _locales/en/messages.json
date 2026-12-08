@@ -4079,5 +4079,29 @@
     },
 	"calibFigRadial": {
         "message": "Radial spread before/after"
+    },
+	"calibWindowLoad": {
+        "message": "Load log"
+    },
+	"calibLogLoaded": {
+        "message": "Calibration log loaded: $1 lines"
+    },
+	"calibLogNoData": {
+        "message": "No calibration data in that file"
+    },
+	"calibLogLoadFailed": {
+        "message": "Failed to load calibration log: $1"
+    },
+	"calibThMin": {
+        "message": "min"
+    },
+	"calibThGlitch": {
+        "message": "glitch"
+    },
+	"calibThSuccess": {
+        "message": "success"
+    },
+	"calibThGate": {
+        "message": "gate"
     }
 }

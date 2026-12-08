@@ -302,9 +302,14 @@ TABS.configuration.calibratePan = function () {
 TABS.configuration.calibrateMag = function () {
     TABS.configuration.setCheckBox("mag_calibrated-checkbox", false);
     TABS.configuration.lastCommand = "calibrate mag";
-    // start a fresh charts model for this calibration run
-    if (typeof CalibCharts !== 'undefined')
+    // start a fresh charts model for this calibration run; with debug
+    // mode on, show the charts window automatically so the run can be
+    // watched live without any other click
+    if (typeof CalibCharts !== 'undefined') {
         CalibCharts.reset();
+        if (GUI.debugModeEnabled)
+            CalibCharts.open();
+    }
     GTS.send('calibrate mag\n');
     GUI.log(i18n.getMessage("configurationMagCalibrationStartedLogMessage"));
     GUI.interval_add("calibratemag_interval", function () {
