@@ -722,6 +722,13 @@ input[type="number"]::-webkit-inner-spin-button {
     line-height: 0;
 }
 
+/* empty chart slot: only the placeholder's dashed border shows */
+.calib-chart.calib-empty {
+    background-color: transparent;
+    border-color: transparent;
+    padding: 0;
+}
+
 .calib-chart svg {
     display: block;
 }

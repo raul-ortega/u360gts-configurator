@@ -613,9 +613,13 @@ var CalibCharts = (function () {
             if (!container) return;
             var cfg = j[1]();
             if (!cfg || !hasData()) {
+                // empty state: drop the card frame so the placeholder's
+                // dashed border is the only one visible
+                container.className = 'calib-chart calib-empty';
                 container.innerHTML = '<div class="calib-placeholder">' + T('calibNoData', 'No calibration data yet') + '</div>';
                 return;
             }
+            container.className = 'calib-chart';
             drawChart(container, cfg);
         });
         renderSummary();
