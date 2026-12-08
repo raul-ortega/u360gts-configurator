@@ -1,12 +1,13 @@
 # Build image for the u360gts-configurator distribution packages.
 #
 # It packages the application sources with pristine NW.js runtimes and writes
-# the artifacts (linux tar.gz, macOS zip and Windows NSIS installers) to /out.
+# the artifacts (linux tar.gz + AppImage, macOS zip and Windows NSIS
+# installers) to /out.
 #
 # No project dependencies are installed and nothing is installed on the host:
 # the package is built with plain shell tools (curl/tar/zip/unzip/makensis) and
-# python3 for the macOS plist editing. NW.js runtimes are downloaded on demand
-# and cached in /cache.
+# python3 for the macOS plist editing. NW.js runtimes and appimagetool (for
+# the linux-x64 AppImage) are downloaded on demand and cached in /cache.
 FROM debian:bookworm-slim
 
 RUN apt-get update \

@@ -7,6 +7,7 @@
 # Targets and resulting artifacts:
 #
 #   linux-x64  -> u360gts-configurator_<ver>_linux-x64.tar.gz
+#                u360gts-configurator_<ver>_linux-x64.AppImage
 #   linux-ia32 -> u360gts-configurator_<ver>_linux-ia32.tar.gz
 #   osx-x64    -> u360gts-configurator-<ver>-osx-x64.zip
 #   win-ia32   -> u360gts-configurator-installer_<ver>_win32.exe
@@ -124,6 +125,72 @@ build_linux() {
     echo "    -> ${OUT_DIR}/${APP_NAME}_${app_version}_${target}.tar.gz"
 }
 
+# build_linux_appimage <target>   (linux-x64 only)
+# Packages the same runtime + application as the tar.gz into a self-contained
+# AppImage. appimagetool is downloaded on demand and cached next to the NW.js
+# runtimes; being an AppImage itself it cannot be run directly inside the
+# build container (no FUSE), so it is unpacked with --appimage-extract. It
+# carries its own mksquashfs, no squashfs-tools package is required.
+build_linux_appimage() {
+    local target="$1"                 # linux-x64
+    local rt="${WORK_DIR}/rt-${target}"
+    local nwdir="${rt}/nwjs-v${NWJS_VERSION}-${target}"
+    local appdir="${rt}/AppDir"
+    local out_file="${OUT_DIR}/${APP_NAME}_${app_version}_${target}.AppImage"
+    local tool="${CACHE_DIR}/appimagetool-x86_64.AppImage"
+
+    echo "==> [${target}] building AppImage"
+
+    if [[ ! -s "${tool}" ]]; then
+        echo "==> Downloading appimagetool"
+        curl -fL --retry 3 --retry-delay 2 -o "${tool}.part" \
+            "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage"
+        mv "${tool}.part" "${tool}"
+    fi
+    chmod 0755 "${tool}"
+
+    rm -rf "${rt}/appimagetool-extracted"
+    mkdir -p "${rt}/appimagetool-extracted"
+    ( cd "${rt}/appimagetool-extracted" && "${tool}" --appimage-extract > /dev/null )
+
+    # AppDir layout: the NW.js runtime and the packaged application (single-file
+    # executable + .nw) go under usr/bin, plus the AppRun launcher, the desktop
+    # entry and the icon.
+    rm -rf "${appdir}"
+    mkdir -p "${appdir}/usr/bin"
+    cp -a "${nwdir}/." "${appdir}/usr/bin/"
+
+    cat > "${appdir}/AppRun" <<'EOF'
+#!/bin/sh
+HERE="$(dirname "$(readlink -f "$0")")"
+exec "${HERE}/usr/bin/u360gts-configurator" "$@"
+EOF
+    chmod 0755 "${appdir}/AppRun"
+
+    cat > "${appdir}/${APP_NAME}.desktop" <<EOF
+[Desktop Entry]
+Type=Application
+Name=${APP_NAME}
+Comment=Configuration tool for u360gts antenna trackers
+Exec=${APP_NAME}
+Icon=${APP_NAME}
+Categories=HamRadio;
+Terminal=false
+EOF
+
+    mkdir -p "${appdir}/usr/share/icons/hicolor/128x128/apps"
+    cp "${SRC_DIR}/images/gts/gts_icon_128.png" "${appdir}/${APP_NAME}.png"
+    cp "${SRC_DIR}/images/gts/gts_icon_128.png" "${appdir}/usr/share/icons/hicolor/128x128/apps/${APP_NAME}.png"
+
+    # appimagetool warns about entries that are not world-readable/executable.
+    chmod -R a+rX "${appdir}"
+
+    rm -f "${out_file}"
+    ( cd "${rt}" && ARCH=x86_64 ./appimagetool-extracted/squashfs-root/AppRun "${appdir}" "${out_file}" )
+    chmod 0755 "${out_file}"
+    echo "    -> ${out_file}"
+}
+
 build_osx() {
     local target="osx-x64"
     local rt="${WORK_DIR}/rt-${target}"
@@ -191,7 +258,10 @@ mkdir -p "${WORK_DIR}" "${OUT_DIR}"
 
 for target in ${TARGETS}; do
     case "${target}" in
-        linux-x64)  build_linux "linux-x64" ;;
+        linux-x64)
+            build_linux "linux-x64"
+            build_linux_appimage "linux-x64"
+            ;;
         linux-ia32) build_linux "linux-ia32" ;;
         osx-x64)    build_osx ;;
         win-ia32)   build_win "win-ia32" "win32" ;;
