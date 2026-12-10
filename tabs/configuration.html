@@ -60,6 +60,55 @@
 
             <div class="config-section gui_box grey">
                 <div class="gui_box_titlebar">
+                    <div class="spacer_box_title" i18n="configurationBoardAlignment"></div>
+                </div>
+                <div class="spacer_box">
+
+                    <div class="number">
+                        <label for="align_board_roll-spinner" style="left:0;" i18n="configurationBoardAlignmentRoll"></label>
+
+                        <div style="left:0;float:right;">
+                            <input type="number" id="align_board_roll-spinner" name="align_board_roll-spinner" step="1" min="-180" max="360" value="0" style="margin-right: 0;" />
+                        </div>
+                    </div>
+
+                    <div class="number">
+                        <label for="align_board_pitch-spinner" style="left:0;" i18n="configurationBoardAlignmentPitch"></label>
+
+                        <div style="left:0;float:right;">
+                            <input type="number" id="align_board_pitch-spinner" name="align_board_pitch-spinner" step="1" min="-180" max="360" value="0" style="margin-right: 0;" />
+                        </div>
+                    </div>
+
+                    <div class="number">
+                        <label for="align_board_yaw-spinner" style="left:0;" i18n="configurationBoardAlignmentYaw"></label>
+
+                        <div style="left:0;float:right;">
+                            <input type="number" id="align_board_yaw-spinner" name="align_board_yaw-spinner" step="1" min="-180" max="360" value="0" style="margin-right: 0;" />
+                        </div>
+                    </div>
+
+                    <div class="select">
+                        <label for="align_mag-select" style="left:0;" i18n="configurationSensorAlignmentMag"></label>
+
+                        <select name="align_mag-select" id="align_mag-select" style="float:right; width: 160px;">
+                            <option value="DEFAULT" i18n="configurationSensorAlignmentDefaultOption">Default</option>
+                            <option value="CW0">CW0</option>
+                            <option value="CW90">CW90</option>
+                            <option value="CW180">CW180</option>
+                            <option value="CW270">CW270</option>
+                            <option value="CW0FLIP">CW0FLIP</option>
+                            <option value="CW90FLIP">CW90FLIP</option>
+                            <option value="CW180FLIP">CW180FLIP</option>
+                            <option value="CW270FLIP">CW270FLIP</option>
+                        </select>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="config-section gui_box grey">
+                <div class="gui_box_titlebar">
                     <div class="spacer_box_title" i18n="configurationPan"></div>
                 </div>
                 <div class="spacer_box">
