@@ -148,8 +148,7 @@ Check in this order:
 
 As a final functional sanity check, point the tracker north and verify the
 reported heading (CLI `heading 0`, `heading 90`, ... or in flight). For
-vertical or non-standard mounts, read the firmware board-alignment
-documentation (`docs/configuration-compass.md` in the u360gts repository): a
+vertical or non-standard mounts, read [the board-alignment documentation](https://github.com/raul-ortega/u360gts/blob/development/docs/configuration-compass.md#board-alignment-vertical--non-standard-mounting) in the u360gts repository: a
 wrong `align_board_pitch`/`align_board_roll` produces a calibration that
 "passes" but points the wrong way.
 
@@ -159,7 +158,7 @@ Real runs, rendered with this tool.
 
 ### 7.1 Good — clean sweep, correction kept
 
-NAZE, firmware 11.5.0-RC13, 2026-12-08 (the log attached to issue #156):
+NAZE, firmware 11.5.0-RC13, 2026-12-08 (the log attached to [issue #156](https://github.com/raul-ortega/u360gts/issues/156)):
 141 readings, 20 accepted (the sweep started too slow and finished too fast,
 so most readings fell outside the 9–90° window — normal), absolute 396.4° /
 net 303.2°, EVSCALE 1.157, Raw STD 28 → Corrected STD 28, guard keeps the
@@ -194,7 +193,7 @@ and recalibrate.
 
 ### 7.3 Bad — contaminated run, correction discarded
 
-Run of 2026-12-08 (`Mag_cal_log.txt`, issue #156): 41 readings, 32 accepted,
+Run of 2026-12-08 (`Mag_cal_log.txt`, [issue #156](https://github.com/raul-ortega/u360gts/issues/156)): 41 readings, 32 accepted,
 absolute 419.9° but net only 135.7° (the tracker reversed direction several
 times), Raw STD 73 → Corrected STD 82, guard resets to identity.
 
@@ -213,8 +212,11 @@ wrong mount geometry during the sweep.
 
 ## 8. See also
 
-- Firmware board-alignment documentation: `docs/configuration-compass.md`
+- Firmware board-alignment documentation:
+  [`docs/configuration-compass.md`](https://github.com/raul-ortega/u360gts/blob/development/docs/configuration-compass.md#board-alignment-vertical--non-standard-mounting)
   (u360gts repository) — parameters and procedure for vertical / non-standard
   mounts.
-- Issue #156 (SH-1106 display support and magnetometer calibration rework)
-  and issue #166 (feedback on the calibration visualizations).
+- [Issue #156](https://github.com/raul-ortega/u360gts/issues/156) (SH-1106
+  display support and magnetometer calibration rework) and
+  [issue #166](https://github.com/raul-ortega/u360gts/issues/166) (feedback
+  on the calibration visualizations).
