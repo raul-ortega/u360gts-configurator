@@ -3840,6 +3840,18 @@
     "settingsEASINGMinAngle": {
         "message": "Angulo Mínimo (1 - 10º)"
     },
+    "settingsTiltCompensation": {
+        "message": "Compensación de tilt"
+    },
+    "settingsTiltMinAngle": {
+        "message": "Angulo Mínimo de Tilt (-90 - 0, 0 = nunca por debajo del horizonte)"
+    },
+    "settingsTiltCompLimit": {
+        "message": "Límite de Compensación de Tilt (0 - 90, 0 = límite desactivado)"
+    },
+    "settingsTiltCompLimitNote": {
+        "message": "Los valores altos del límite se acercan a la degeneración de la fórmula de compensación cerca de un pitch de ±90 grados."
+    },
 	"settingsSOFTSERIAL": {
         "message": "Puertos SoftSerial"
     },

@@ -3900,6 +3900,18 @@
     "settingsEASINGMinAngle": {
         "message": "Min Angle (1 - 10º)"
     },
+    "settingsTiltCompensation": {
+        "message": "Tilt Compensation"
+    },
+    "settingsTiltMinAngle": {
+        "message": "Minimum Tilt Angle (-90 - 0, 0 = never below the horizon)"
+    },
+    "settingsTiltCompLimit": {
+        "message": "Tilt Compensation Limit (0 - 90, 0 = limit disabled)"
+    },
+    "settingsTiltCompLimitNote": {
+        "message": "High limit values approach a degeneracy of the compensation formula near a pitch of ±90 degrees."
+    },
 	"settingsSOFTSERIAL": {
         "message": "Softserial Ports"
     },
