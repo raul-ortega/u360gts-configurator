@@ -527,6 +527,9 @@
     "configurationGyroUse32kHzHelp": {
         "message": "La frecuencia de actualización de 32 kHz sólo es posible si el chip del giro lo soporta (actualmente MPU6500, MPU9259 e ICM20xxx si están conectados sobre SPI). Ante la duda, consulta la especificación de tu placa."
     },
+    "configurationHome": {
+        "message": "Home"
+    },
     "configurationLoopTime": {
         "message": "Tiempo de Ciclo del Controlador de Vuelo"
     },
@@ -547,6 +550,9 @@
     },
     "configurationPersonalization": {
         "message": "Personalización"
+    },
+    "configurationPID": {
+        "message": "PID"
     },
     "configurationPidProcessDenom": {
         "message": "PID, frecuencia del ciclo"
@@ -3361,6 +3367,9 @@
     "tabAdjustments": {
         "message": "Correcciones"
     },
+    "tabAdvanced": {
+        "message": "Avanzado"
+    },
     "tabAuxiliary": {
         "message": "Modos"
     },
@@ -3378,6 +3387,9 @@
     },
     "tabGPS": {
         "message": "GPS"
+    },
+    "tabGpsHome": {
+        "message": "GPS y home"
     },
     "tabHelp": {
         "message": "Documentación y Soporte"
@@ -3422,7 +3434,7 @@
         "message": "Servos"
     },
     "tabSetup": {
-        "message": "Ajuste"
+        "message": "Puesta en marcha"
     },
     "tabSetupOSD": {
         "message": "Configurar OSD"
@@ -3438,6 +3450,15 @@
     },
     "tabSwitchWaitForOperation": {
         "message": "\u003Cspan class=\"message-negative\">No\u003C/span> puedes hacer esto ahora mismo, espere a que la operación actual finalice..."
+    },
+    "tabTelemetry": {
+        "message": "Telemetría"
+    },
+    "tabTilt": {
+        "message": "Tilt"
+    },
+    "tabTracking": {
+        "message": "Seguimiento"
     },
     "tabTransponder": {
         "message": "Transpondedor de Carrera"

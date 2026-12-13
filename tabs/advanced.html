@@ -1,0 +1,172 @@
+<div class="tab-configuration toolbar_fixed_bottom">
+    <div class="content_wrapper">
+
+        <div class="tab_title" i18n="tabAdvanced">Advanced</div>
+
+        <div class="leftWrapper">
+
+            <div class="config-section gui_box grey">
+                <div class="gui_box_titlebar">
+                    <div class="spacer_box_title" i18n="settingsDisplay"></div>
+                </div>
+                <div class="spacer_box">
+
+                    <div class="checkbox">
+                        <label for="DISPLAY-feature" i18n="featureEnabled"></label>
+
+                        <div style="left:0;float:right;">
+                            <input type="checkbox" id="DISPLAY-feature" name="DISPLAY-feature" class="toggle" />
+                        </div>
+                    </div> 
+
+                    <div class="select">
+
+                        <label for="oled_type-select" style="left:0;" i18n="settingsOledType"></label>
+
+                        <select name="oled_type-select" id="oled_type-select" style="float:right; width: 160px;">
+                            <option value='0' selected='selected'>SSD1306</option>
+                            <option value='1'>SH-1106</option>
+                        </select>
+
+                    </div>
+
+                </div>
+            </div> 
+
+            <div class="config-section gui_box grey">
+                <div class="gui_box_titlebar">
+                    <div class="spacer_box_title" i18n="settingsVBAT"></div>
+                </div>
+                <div class="spacer_box">
+
+                    <div class="checkbox">
+                        <label for="VBAT-feature" style="left:0;" i18n="featureEnabled"></label>
+
+                        <div style="left:0;float:right;">
+                            <input type="checkbox" id="VBAT-feature" name="VBAT-feature" class="toggle" />
+                        </div>
+                    </div>
+
+                    <div class="number">
+                        <label for="vbat_scale-spinner" style="left:0;" i18n="settingsVBATScale"></label>
+                        <input type="number" id="vbat_scale-spinner" name="vbat_scale-spinner" value="0" min="1" max="255" style="float:right;margin-right: 0px;" />
+                    </div> 
+
+                    <div class="number">
+                        <label for="vbat_min_cell_voltage-spinner" style="left:0;" i18n="settingsVBATMinCellVoltage"></label>
+                        <input type="number" id="vbat_min_cell_voltage-spinner" name="vbat_min_cell_voltage-spinner" value="0" min="10" max="50" style="float:right;margin-right: 0px;" />
+                    </div> 
+
+                    <div class="number">
+                        <label for="vbat_max_cell_voltage-spinner" style="left:0;" i18n="settingsVBATMaxCellVoltage"></label>
+                        <input type="number" id="vbat_max_cell_voltage-spinner" name="vbat_max_cell_voltage-spinner" value="0" min="10" max="50" style="float:right;margin-right: 0px;" />
+                    </div> 
+
+                    <div class="number">
+                        <label for="vbat_warning_cell_voltage-spinner" style="left:0;" i18n="settingsVBATWarningCellVoltage"></label>
+                        <input type="number" id="vbat_warning_cell_voltage-spinner" name="vbat_warning_cell_voltage-spinner" value="0" min="10" max="50" style="float:right;margin-right: 0px;" />
+                    </div> 
+
+                </div>
+            </div>  
+
+            <div class="config-section gui_box grey">
+                <div class="gui_box_titlebar">
+                    <div class="spacer_box_title" i18n="settingsRSSI"></div>
+                </div>
+                <div class="spacer_box">
+
+                    <div class="checkbox">
+                        <label for="RSSI_ADC-feature" style="left:0;" i18n="featureEnabled"></label>
+
+                        <div style="left:0;float:right;">
+                            <input type="checkbox" id="RSSI_ADC-feature" name="RSSI_ADC-feature" class="toggle" />
+                        </div>
+                    </div>
+
+                    <div class="number">
+                        <label for="rssi_scale-spinner" style="left:0;" i18n="settingsRSSIScale"></label>
+                        <input type="number" id="rssi_scale-spinner" name="rssi_scale-spinner" value="0" min="1" max="255" style="float:right;margin-right: 0px;" />
+                    </div>
+
+                    <div class="number">
+                        <label for="rssi_zoom-spinner" style="left:0;" i18n="settingsRSSIZoom"></label>
+                        <input type="number" id="rssi_zoom-spinner" name="rssi_zoom-spinner" value="0" min="1" max="100" style="float:right;margin-right: 0px;" />
+                    </div>                      
+
+                </div>
+            </div>      
+
+        </div>
+
+        <div class="rightWrapper">
+
+            <div class="config-section gui_box grey">
+                <div class="gui_box_titlebar">
+                    <div class="spacer_box_title" i18n="configurationBoardAlignment"></div>
+                </div>
+                <div class="spacer_box">
+
+                    <div class="number">
+                        <label for="align_board_roll-spinner" style="left:0;" i18n="configurationBoardAlignmentRoll"></label>
+
+                        <div style="left:0;float:right;">
+                            <input type="number" id="align_board_roll-spinner" name="align_board_roll-spinner" step="1" min="-180" max="360" value="0" style="margin-right: 0;" />
+                        </div>
+                    </div>
+
+                    <div class="number">
+                        <label for="align_board_pitch-spinner" style="left:0;" i18n="configurationBoardAlignmentPitch"></label>
+
+                        <div style="left:0;float:right;">
+                            <input type="number" id="align_board_pitch-spinner" name="align_board_pitch-spinner" step="1" min="-180" max="360" value="0" style="margin-right: 0;" />
+                        </div>
+                    </div>
+
+                    <div class="number">
+                        <label for="align_board_yaw-spinner" style="left:0;" i18n="configurationBoardAlignmentYaw"></label>
+
+                        <div style="left:0;float:right;">
+                            <input type="number" id="align_board_yaw-spinner" name="align_board_yaw-spinner" step="1" min="-180" max="360" value="0" style="margin-right: 0;" />
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+		    <div class="config-section gui_box grey">
+                <div class="gui_box_titlebar">
+                    <div class="spacer_box_title" i18n="featureDebug"></div>
+                </div>
+                <div class="spacer_box">
+
+                    <div class="checkbox">
+                        <label for="DEBUG-feature" i18n="featureEnabled"></label>
+
+                        <div style="left:0;float:right;">
+                            <input type="checkbox" id="DEBUG-feature" name="DEBUG-feature" class="toggle" />
+                        </div>
+                    </div> 
+
+                    <div class="checkbox">
+                        <label for="debugModeToggle" style="left:0;" i18n="configurationDebugMode"></label>
+
+                        <div style="left:0;float:right;">
+                            <input type="checkbox" id="debugModeToggle" name="debugModeToggle" class="toggle" />
+                        </div>
+                    </div>
+
+                </div>
+            </div> 
+
+        </div>
+
+        <div class="clear-both"></div>
+
+    </div>
+    <div class="content_toolbar">
+        <div class="btn save_btn">
+            <a class="save" href="#" data-i18n="configurationButtonSave" id="configurationButtonSave" i18n="settingsSave"></a>
+        </div>
+    </div>
+</div>
