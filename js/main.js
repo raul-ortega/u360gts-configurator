@@ -275,9 +275,6 @@ s.send(Buffer.from('RRR'), 9876, '192.168.1.1');
                     case 'telemetry':
                         TABS.telemetry.initialize(content_ready);
                         break;
-                    case 'tilt':
-                        TABS.tilt.initialize(content_ready);
-                        break;
                     case 'advanced':
                         TABS.advanced.initialize(content_ready);
                         break;

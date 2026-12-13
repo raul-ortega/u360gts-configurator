@@ -9,14 +9,14 @@ TABS.configuration = {
 // capture can tell them apart from real firmware output
 TABS.configuration.pendingEchoes = [];
 
-// --- shared bootstrap for the six thematic config tabs --------------------
-// setup, tracking, gps_home, telemetry, tilt and advanced all reuse this
+// --- shared bootstrap for the thematic config tabs -------------------------
+// setup, tracking, gps_home, telemetry and advanced all reuse this
 // core: common DOM wiring (save button), data load (replay of the cached
 // dump when switching tabs, fresh request otherwise) and cleanup. The old
 // configuration/settings tabs are gone; this object remains the shared
 // core (getData/loadData/switcheryChange/calibration helpers) plus the
 // dormant legacy initialize().
-TABS.configuration.configTabs = ['setup', 'tracking', 'gps_home', 'telemetry', 'tilt', 'advanced'];
+TABS.configuration.configTabs = ['setup', 'tracking', 'gps_home', 'telemetry', 'advanced'];
 
 TABS.configuration.isConfigTab = function (name) {
     return TABS.configuration.configTabs.indexOf(name) >= 0;

@@ -70,6 +70,78 @@
 
             </div>
 
+            <div class="config-section gui_box grey">
+                <div class="gui_box_titlebar">
+                    <div class="spacer_box_title" i18n="configurationTilt"></div>
+                </div>
+                <div class="spacer_box">
+                    <div class="number">
+                        <input type="range" id="tilt-slider" name="tilt-slider" min="0" max="90" style="width:80%;" value="0" data-rangeslider />
+                        <div style="left:0;float:right;">
+                            <input type="number" id="tilt-output" name="tilt-output" min="0" max="90" value="0" style="margin-right: 0;" />
+                        </div>
+
+                    </div>
+
+                    <div class="number">
+                        <label for="tilt0-spinner" style="left:0;" i18n="configurationTilt0"></label>
+
+                        <div style="left:0;float:right;">
+                            <input type="number" id="tilt0-spinner" name="tilt0-spinner" min="0" max="3000" style="margin-right: 0;" />
+                        </div>
+                    </div>
+
+                    <div class="number">
+                        <label for="tilt90-spinner" style="left:0;" i18n="configurationTilt90"></label>
+
+                        <div style="left:0;float:right;">
+                            <input type="number" id="tilt90-spinner" name="tilt90-spinner" min="0" max="3000" style="margin-right: 0;" />
+                        </div>
+                    </div>
+
+                    <div class="number">
+                        <label for="tilt_max_angle-spinner" style="left:0;" i18n="configurationTiltMaxAngle"></label>
+
+                        <div style="left:0;float:right;">
+                            <input type="number" id="tilt_max_angle-spinner" name="tilt_max_angle-spinner" min="0" max="90" style="margin-right: 0;" />
+                        </div>
+                    </div>	
+					
+                </div>
+            </div>
+
+            <div class="config-section gui_box grey">
+                <div class="gui_box_titlebar">
+                    <div class="spacer_box_title" i18n="configurationBoardAlignment"></div>
+                </div>
+                <div class="spacer_box">
+
+                    <div class="number">
+                        <label for="align_board_roll-spinner" style="left:0;" i18n="configurationBoardAlignmentRoll"></label>
+
+                        <div style="left:0;float:right;">
+                            <input type="number" id="align_board_roll-spinner" name="align_board_roll-spinner" step="1" min="-180" max="360" value="0" style="margin-right: 0;" />
+                        </div>
+                    </div>
+
+                    <div class="number">
+                        <label for="align_board_pitch-spinner" style="left:0;" i18n="configurationBoardAlignmentPitch"></label>
+
+                        <div style="left:0;float:right;">
+                            <input type="number" id="align_board_pitch-spinner" name="align_board_pitch-spinner" step="1" min="-180" max="360" value="0" style="margin-right: 0;" />
+                        </div>
+                    </div>
+
+                    <div class="number">
+                        <label for="align_board_yaw-spinner" style="left:0;" i18n="configurationBoardAlignmentYaw"></label>
+
+                        <div style="left:0;float:right;">
+                            <input type="number" id="align_board_yaw-spinner" name="align_board_yaw-spinner" step="1" min="-180" max="360" value="0" style="margin-right: 0;" />
+                        </div>
+                    </div>
+
+                </div>
+            </div>
         </div>
 
         <div class="rightWrapper">

@@ -67,7 +67,7 @@ var GTS = {
             }
 
             // Acciones al recibir estando en una pestaña de configuración
-            // (setup/tracking/gps_home/telemetry/tilt/advanced)
+            // (setup/tracking/gps_home/telemetry/advanced)
             if (TABS.configuration.isConfigTab(GUI.active_tab)) {
 
                 switch (TABS.configuration.lastCommand) {

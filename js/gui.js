@@ -33,7 +33,6 @@ var GUI_control = function () {
         'tracking',
         'gps_home',
         'telemetry',
-        'tilt',
         'advanced',
         'cli',
         'sim'
