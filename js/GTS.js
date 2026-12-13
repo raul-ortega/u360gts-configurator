@@ -74,7 +74,10 @@ var GTS = {
 
                     case "set":
                         // keep the dump lines cached for tab-switch replay
-                        if (TABS.configuration.dataCache)
+                        // (capped: while lastCommand stays "set" the periodic
+                        // status blocks also arrive — replay-harmless, but they
+                        // would grow the cache without bound in long sessions)
+                        if (TABS.configuration.dataCache && TABS.configuration.dataCache.length < 500)
                             TABS.configuration.dataCache.push(line);
                         TABS.configuration.loadData(line);
                         break;

@@ -61,7 +61,7 @@ s.send(Buffer.from('RRR'), 9876, '192.168.1.1');
     });
 
     // preload the persisted debug mode so the firmware debug capture works
-    // even before the Configuration tab (where the toggle lives) is opened
+    // even before the Advanced tab (where the toggle lives) is opened
     chrome.storage.local.get('debugMode', function (result) {
         GUI.debugModeEnabled = (result.debugMode === true);
     });

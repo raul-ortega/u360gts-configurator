@@ -186,6 +186,8 @@ function finishClose(finishedCallback) {
 
     //MSP.disconnect_cleanup();
     PortUsage.reset();
+    // the session ended: the cached config dump belongs to the old connection
+    TABS.configuration.dataCache = null;
 
     GUI.connected_to = false;
     GUI.allowedTabs = GUI.defaultAllowedTabsWhenDisconnected.slice();

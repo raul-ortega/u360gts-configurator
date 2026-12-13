@@ -51,6 +51,8 @@ TABS.cli.initialize = function (callback) {
 
     self.outputHistory = "";
     self.cliBuffer = "";
+    // the firmware config may change from the CLI: never replay a stale dump
+    TABS.configuration.dataCache = null;
 
     $('#content').load("./tabs/cli.html", function () {
         // translate to user-selected language

@@ -755,7 +755,7 @@ var CalibCharts = (function () {
     function init() {
         onRender = function () { if (isOpen()) renderCharts(); };
 
-        // the "show charts" trigger lives in the Configuration tab, which is
+        // the "show charts" trigger lives in the Setup tab, which is
         // loaded dynamically after this script runs -> delegate the click
         document.addEventListener('click', function (e) {
             var t = e.target && e.target.closest ? e.target.closest('#showcalibwindow') : null;

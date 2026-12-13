@@ -24,8 +24,9 @@ TABS.configuration.isConfigTab = function (name) {
 
 // lines of the last "set/feature/serial/status" dump, kept so tab switches
 // do not re-query the firmware. Invalidated on every config change
-// (GTS.set/feature/setSerial) and on CLI entry, so a stale dump is never
-// replayed over values changed elsewhere.
+// (GTS.set/feature/setSerial), on CLI entry and on disconnect, so a stale
+// dump is never replayed over values changed elsewhere. Capped at 500 lines
+// (the periodic status blocks also arrive while lastCommand stays "set").
 TABS.configuration.dataCache = null;
 
 TABS.configuration.tabInit = function (tabName, htmlFile, wiring, onReady, callback) {
