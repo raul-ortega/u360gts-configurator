@@ -263,11 +263,23 @@ s.send(Buffer.from('RRR'), 9876, '192.168.1.1');
                     case 'help':
                         TABS.help.initialize(content_ready);
                         break;
-                    case 'configuration':
-                        TABS.configuration.initialize(content_ready);
+                    case 'setup':
+                        TABS.setup.initialize(content_ready);
                         break;
-                    case 'settings':
-                        TABS.settings.initialize(content_ready);
+                    case 'tracking':
+                        TABS.tracking.initialize(content_ready);
+                        break;
+                    case 'gps_home':
+                        TABS.gps_home.initialize(content_ready);
+                        break;
+                    case 'telemetry':
+                        TABS.telemetry.initialize(content_ready);
+                        break;
+                    case 'tilt':
+                        TABS.tilt.initialize(content_ready);
+                        break;
+                    case 'advanced':
+                        TABS.advanced.initialize(content_ready);
                         break;
                     case 'cli':
                         TABS.cli.initialize(content_ready);

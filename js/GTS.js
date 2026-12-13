@@ -66,12 +66,16 @@ var GTS = {
                 showOnConsole = false;
             }
 
-            // Acciones al recibir estando en la pestaña Configuration o Settings
-            if (GUI.active_tab === 'configuration' || GUI.active_tab === 'settings') {
+            // Acciones al recibir estando en una pestaña de configuración
+            // (setup/tracking/gps_home/telemetry/tilt/advanced)
+            if (TABS.configuration.isConfigTab(GUI.active_tab)) {
 
                 switch (TABS.configuration.lastCommand) {
 
                     case "set":
+                        // keep the dump lines cached for tab-switch replay
+                        if (TABS.configuration.dataCache)
+                            TABS.configuration.dataCache.push(line);
                         TABS.configuration.loadData(line);
                         break;
 
@@ -153,6 +157,9 @@ var GTS = {
 
         var command = 'set ' + param + ' = ' + value + '\n';
 
+        // the firmware config changed: the cached dump is stale
+        TABS.configuration.dataCache = null;
+
         console.log(command);
         this.send(command);
 
@@ -172,11 +179,17 @@ var GTS = {
             command = 'feature -' + param + '\n';
         }
 
+        // the firmware config changed: the cached dump is stale
+        TABS.configuration.dataCache = null;
+
         console.log(command);
         this.send(command);
 
     },
     setSerial: function (portNumber, portFunction, portBaudrate) {
+
+        // the firmware config changed: the cached dump is stale
+        TABS.configuration.dataCache = null;
 
         this.send("serial " + portNumber + " " + portFunction + " 115200 57600 " + portBaudrate + " 115200\n");
 

@@ -29,8 +29,12 @@ var GUI_control = function () {
         'help'
     ];
     this.defaultAllowedFCTabsWhenConnected = [
-        'configuration',
-        'settings',
+        'setup',
+        'tracking',
+        'gps_home',
+        'telemetry',
+        'tilt',
+        'advanced',
         'cli',
         'sim'
 
@@ -281,7 +285,7 @@ GUI_control.prototype.switchery = function () {
         $(elem).on("change", function (evt) {
 
             // Fire switcher event by tab
-            if (GUI.active_tab === 'configuration' || GUI.active_tab === 'settings') {
+            if (TABS.configuration.isConfigTab(GUI.active_tab)) {
                 TABS.configuration.switcheryChange(this);
             }
 

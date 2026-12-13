@@ -8,6 +8,73 @@ TABS.configuration = {
 // commands sent through GTS.send(), pending their CLI echo, so the debug
 // capture can tell them apart from real firmware output
 TABS.configuration.pendingEchoes = [];
+
+// --- shared bootstrap for the six thematic config tabs --------------------
+// setup, tracking, gps_home, telemetry, tilt and advanced all reuse this
+// core: common DOM wiring (save button), data load (replay of the cached
+// dump when switching tabs, fresh request otherwise) and cleanup. The old
+// configuration/settings tabs are gone; this object remains the shared
+// core (getData/loadData/switcheryChange/calibration helpers) plus the
+// dormant legacy initialize().
+TABS.configuration.configTabs = ['setup', 'tracking', 'gps_home', 'telemetry', 'tilt', 'advanced'];
+
+TABS.configuration.isConfigTab = function (name) {
+    return TABS.configuration.configTabs.indexOf(name) >= 0;
+};
+
+// lines of the last "set/feature/serial/status" dump, kept so tab switches
+// do not re-query the firmware. Invalidated on every config change
+// (GTS.set/feature/setSerial) and on CLI entry, so a stale dump is never
+// replayed over values changed elsewhere.
+TABS.configuration.dataCache = null;
+
+TABS.configuration.tabInit = function (tabName, htmlFile, wiring, onReady, callback) {
+    GUI.active_tab = tabName;
+
+    $('#content').load("./tabs/" + htmlFile, function () {
+        // translate to user-selected language
+        i18n.localizePage();
+
+        // SAVE
+        $("#configurationButtonSave").click(function () {
+            GTS.save();
+            GUI.setLastBaud();
+            GUI.reboot();
+        });
+
+        // tab-specific DOM wiring (the elements already exist here)
+        if (wiring)
+            wiring();
+
+        GUI.content_ready(function () {
+            // switcheries exist here: replay the cached dump, or ask for a
+            // fresh one (a fresh request also rebuilds the cache as the
+            // lines arrive in GTS.read)
+            if (TABS.configuration.dataCache) {
+                TABS.configuration.lastCommand = "set";
+                for (var i = 0; i < TABS.configuration.dataCache.length; i++) {
+                    TABS.configuration.loadData(TABS.configuration.dataCache[i]);
+                }
+            } else {
+                TABS.configuration.getData();
+            }
+
+            if (onReady)
+                onReady();
+
+            if (callback)
+                callback();
+        });
+    });
+};
+
+TABS.configuration.tabCleanup = function (callback) {
+    GUI.softserial_count = 0;
+
+    if (callback)
+        callback();
+};
+
 TABS.configuration.initialize = function (callback) {
     var self = this;
     if (GUI.active_tab != 'configuration') {
@@ -161,7 +228,9 @@ TABS.configuration.loadData = function (data) {
         });
     }
 
-    if (data.startsWith('serial') && GUI.active_tab == "settings") {
+    // The ports table only lives in the telemetry tab now: parse the
+    // "serial N ..." dump lines there (also during cache replay)
+    if (data.startsWith('serial') && GUI.active_tab == "telemetry") {
 
         // Parseamos linea Serial
         var portNumber = data.split(' ')[1];
@@ -238,6 +307,8 @@ TABS.configuration.loadData = function (data) {
 
 TABS.configuration.getData = function () {
     TABS.configuration.lastCommand = "set";
+    // start a fresh dump cache; the lines are collected in GTS.read
+    TABS.configuration.dataCache = [];
     GTS.send("set\nfeature\nserial\nstatus\n");
 };
 
