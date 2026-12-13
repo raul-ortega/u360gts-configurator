@@ -51,6 +51,24 @@ TABS.setup = {
             GUI.calibrate_lock = true;
             TABS.configuration.calibratePan();
         });
+
+        // --- debug mode: show the firmware calibration debug output in the log ---
+        // the toggle lives in the Mag section (it is specific to mag
+        // calibration); the flag is GUI state stored in chrome.storage
+        chrome.storage.local.get('debugMode', function (result) {
+            GUI.debugModeEnabled = (result.debugMode === true);
+            $('#debugModeToggle').prop('checked', GUI.debugModeEnabled);
+            if (GUI.switcheries['debugModeToggle'])
+                // resync the widget to the stored state — setPosition() with
+                // a truthy argument would toggle it back off
+                GUI.switcheries['debugModeToggle'].setPosition(false);
+        });
+
+        $('#debugModeToggle').change(function () {
+            GUI.debugModeEnabled = $(this).prop('checked');
+            chrome.storage.local.set({'debugMode': GUI.debugModeEnabled});
+            GUI.log(i18n.getMessage(GUI.debugModeEnabled ? 'debugModeEnabled' : 'debugModeDisabled'));
+        });
     },
 
     cleanup: TABS.configuration.tabCleanup
