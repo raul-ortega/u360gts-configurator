@@ -22,7 +22,7 @@ function initializeSerialBackend() {
             $('#port-override-option').show();
         } else if (selected_port.data().isUDP) {
             $('#server-override-option').show();
-			$('#client-override-option').show();
+            $('#client-override-option').show();
             $('#port-override-option').show();
         } else {
             $('#port-override-option').hide();
@@ -36,9 +36,10 @@ function initializeSerialBackend() {
         }
     };
 
-    buildIpPicker();
-
     GUI.updateManualPortVisibility();
+    
+    if ($('div#port-picker #port option:selected').data().isUDP)
+    	buildIpPicker();
 
     $('#port-override').change(function () {
         chrome.storage.local.set({'portOverride': $('#port-override').val()});
@@ -50,6 +51,8 @@ function initializeSerialBackend() {
 
     $('div#port-picker #port').change(function (target) {
         GUI.updateManualPortVisibility();
+        if ($('div#port-picker #port option:selected').data().isUDP)
+    		buildIpPicker();
     });
 
     $('div.connect_controls a.connect').click(function () {
@@ -100,7 +103,12 @@ function initializeSerialBackend() {
 
 
 
+                    var closeHandled = false;
+
                     function onFinishCallback() {
+                        if (closeHandled)
+                            return;
+                        closeHandled = true;
                         finishClose(toggleStatus);
                     }
 
@@ -110,6 +118,17 @@ function initializeSerialBackend() {
                         finishClose(toggleStatus);
                     } else {
                         GTS.send("exit\n", onFinishCallback);
+
+                        // safety net: if the exit command never makes it
+                        // through (e.g. a stuck send queue), force the close
+                        // after 2 s instead of leaving the UI stuck connected
+                        GUI.timeout_add('disconnect-timeout', function () {
+                            if (closeHandled)
+                                return;
+
+                            GUI.log(i18n.getMessage('disconnectTimeout'));
+                            onFinishCallback();
+                        }, 2000);
                     }
 
 
@@ -167,6 +186,8 @@ function finishClose(finishedCallback) {
 
     //MSP.disconnect_cleanup();
     PortUsage.reset();
+    // the session ended: the cached config dump belongs to the old connection
+    TABS.configuration.dataCache = null;
 
     GUI.connected_to = false;
     GUI.allowedTabs = GUI.defaultAllowedTabsWhenDisconnected.slice();
@@ -237,9 +258,15 @@ function onOpen(openInfo) {
 
         serial.onReceive.addListener(read_serial);
 
-        // disconnect after 10 seconds with error if we don't get IDENT data
-        GUI.timeout_add('connecting', function () {
-            if (!CONFIGURATOR.connectionValid) {
+        // disconnect after 10 seconds with error if the firmware doesn't
+        // answer at all (the old check tested CONFIGURATOR.connectionValid,
+        // which finishOpen() sets synchronously below, so it never fired)
+        CONFIGURATOR.connectionDataReceived = false;
+        GUI.timeout_add('no-data', function () {
+            if (GUI.simModeEnabled || !serial.connected)
+                return;
+
+            if (!CONFIGURATOR.connectionDataReceived) {
                 GUI.log(i18n.getMessage('noConfigurationReceived'));
 
                 $('div.connect_controls a.connect').click(); // disconnect
@@ -466,6 +493,9 @@ function onClosed(result) {
 }
 
 function read_serial(info) {
+
+    // any byte from the firmware proves the link is alive
+    CONFIGURATOR.connectionDataReceived = true;
 
     if (GUI.active_tab != 'cli') {
         GTS.read(info);

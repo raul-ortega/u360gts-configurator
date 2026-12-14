@@ -21,7 +21,8 @@ var protocols = {
     MAVLINK: 2,
     PITLAB: 3,
     MFD: 4,
-	FRSKY_X: 5
+	FRSKY_X: 5,
+	CROSSFIRE: 6
 };
 var nmeaPackets = {
     gga: 1,
@@ -115,6 +116,22 @@ function buildPacket(lat, lon, altitude, distance, heading) {
 			}
 
 
+	} else if (protocol == protocols.CROSSFIRE) {
+		// Crossfire (CRSF) GPS frame (type 0x02) -- the same layout that
+		// ExpressLRS 4.x / iNav 10+ / Betaflight put on the wire. CRSF has
+		// no fix-type field: the tracker derives the fix from the satellite
+		// count, so the #simulation-fixtype selector does not apply here.
+		packet = buildCrsfGpsPacket(
+			lat,
+			lon,
+			altitude,                    // metres
+			$("#simulator-speed").val(), // km/h
+			heading,                     // degrees (course)
+			$("#simulation-sats").val()  // satellites
+		);
+		GTS.send(String.fromCharCode.apply(null, new Uint8Array(packet)) + '\n');
+		if (!debugEnabled)
+			GTS.send('\n');
 	}
     return packet;
 }

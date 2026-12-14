@@ -536,6 +536,9 @@
     "configurationGyroUse32kHzHelp": {
         "message": "32 kHz gyro update frequency is only possible if the gyro chip supports it (currently MPU6500, MPU9250, and ICM20xxx if connected over SPI). If in doubt, consult the specification for your board."
     },
+    "configurationHome": {
+        "message": "Home"
+    },
     "configurationLoopTime": {
         "message": "Flight Controller Loop Time"
     },
@@ -556,6 +559,9 @@
     },
     "configurationPersonalization": {
         "message": "Personalization"
+    },
+    "configurationPID": {
+        "message": "PID"
     },
     "configurationPidProcessDenom": {
         "message": "PID loop frequency"
@@ -801,19 +807,19 @@
         "message": "u360gts documentation is available in Markdown and PDF formats.\u003Cbr />\u003Cbr />"
     },
     "defaultDocumentation1": {
-        "message": "The wiki is a great resource for information, it can be found \u003Ca href=\"https://github.com/raul-ortega/u360gts/blob/master/wiki/index.md\" target=\"_blank\">here\u003C/a>."
+        "message": "The wiki is a great resource for information, it can be found \u003Ca href=\"https://github.com/raul-ortega/u360gts/blob/master/docs/README.md\" target=\"_blank\">here\u003C/a>."
     },
     "defaultDocumentation2": {
         "message": "The release notes for the firmware can be read at github releases page, \u003Ca href=\"https://github.com/raul-ortega/u360gts/releases\" target=\"_blank\">here\u003C/a>."
     },
     "defaultDocumentation3": {
-        "message": "The wiring schematics appropriate to the board can be read at github wiring schematics page, \u003Ca href=\"https://github.com/raul-ortega/u360gts/blob/master/wiki/install-wiring-schematics.md\" target=\"_blank\">here\u003C/a>."
+        "message": "The wiring schematics appropriate to the board can be read at github wiring schematics page, \u003Ca href=\"https://github.com/raul-ortega/u360gts/blob/master/docs/install-wiring-schematics.md\" target=\"_blank\">here\u003C/a>."
     },
     "defaultDocumentation4": {
         "message": "The official 3D printted frame stl files can be found \u003Ca href=\"https://www.thingiverse.com/thing:3203850\" target=\"_blank\">here\u003C/a>."
     },
 	"defaultDocumentation5": {
-        "message": "The full list of commponets can be found \u003Ca href=\"https://github.com/raul-ortega/u360gts/blob/master/wiki/hardware-list-of-components.md\" target=\"_blank\">here\u003C/a>."
+        "message": "The full list of components can be found \u003Ca href=\"https://github.com/raul-ortega/u360gts/blob/master/docs/hardware-list-of-components.md\" target=\"_blank\">here\u003C/a>."
     },
     "defaultDocumentationHead": {
         "message": "Documentation / Manual"
@@ -834,13 +840,13 @@
         "message": "For support please search the forums/wiki first or contact your vendor.\u003Cbr />\u003Cbr />"
     },
     "defaultSupport1": {
-        "message": "\u003Ca href=\"https://github.com/raul-ortega/u360gts/blob/master/wiki/index.md\" target=\"_blank\">u360gts Wiki\u003C/a>"
+        "message": "\u003Ca href=\"https://github.com/raul-ortega/u360gts/blob/master/docs/README.md\" target=\"_blank\">u360gts Wiki\u003C/a>"
     },
     "defaultSupport2": {
         "message": "\u003Ca href=\"https://www.facebook.com/groups/u360gts\" target=\"_blank\">u360gts Facebook Group\u003C/a>"
     },
     "defaultSupport3": {
-        "message": "\u003Ca href=\"https://www.zonafpv.com/foro/estacion-de-tierra/u360gts-seguidor-de-antena-de-rotacion-continua-360o\" target=\"_blank\">ZONA FPV Spanish Community Forum\u003C/a>"
+        "message": "\u003Ca href=\"https://www.zonafpv.com/\" target=\"_blank\">ZONA FPV Spanish Community Forum\u003C/a>"
     },
     "defaultSupport4": {
         "message": "\u003Ca href=\"https://github.com/raul-ortega/u360gts\" target=\"_blank\">u360gts GitHub Repository\u003C/a>"
@@ -864,7 +870,7 @@
         "message": "Welcome to \u003Cstrong>u360gts - Configurator\u003C/strong>, a utility designed to simplify updating, configuring and tuning of your flight controller."
     },
     "defaultWelcomeText": {
-        "message": "The application supports all hardware that can run u360gts. Check Firmware Flasher for full list of hardware.\u003Cbr>\u003Cbr> \u003Ca href=\"https://github.com/raul-ortega/u360gts/blackbox-log-viewer/releases\" target=\"_blank\"> Download u360gts Blackbox\u003C/a>\u003Cbr />\u003Cbr />The firmware source code can be downloaded from \u003Ca href=\"https://github.com/raul-ortega/u360gts\" title=\"www.github.com\" target=\"_blank\">here\u003C/a>\u003Cbr />The newest binary firmware image is available \u003Ca href=\"https://github.com/raul-ortega/u360gts/releases\" title=\"www.github.com\" target=\"_blank\">here\u003C/a>\u003Cbr />\u003Cbr />Latest \u003Ca href=\"http://www.silabs.com/products/mcu/pages/usbtouartbridgevcpdrivers.aspx\" title=\"http://www.silabs.com\" target=\"_blank\">CP210x Drivers\u003C/a> can be downloaded from \u003Ca href=\"http://www.silabs.com/products/mcu/pages/usbtouartbridgevcpdrivers.aspx\" title=\"http://www.silabs.com\" target=\"_blank\">here\u003C/a>\u003Cbr />Latest \u003Ca href=\"http://www.st.com/web/en/catalog/tools/PF257938\" title=\"http://www.st.com\" target=\"_blank\">STM USB VCP Drivers\u003C/a> can be downloaded from \u003Ca href=\"http://www.st.com/web/en/catalog/tools/PF257938\" title=\"http://www.st.com\" target=\"_blank\">here\u003C/a>\u003Cbr />Latest \u003Ca href=\"http://zadig.akeo.ie/\" title=\"http://zadig.akeo.ie\" target=\"_blank\">Zadig\u003C/a> for Windows USB driver installation can be downloaded from \u003Ca href=\"http://zadig.akeo.ie/\" title=\"http://zadig.akeo.ie\" target=\"_blank\">here\u003C/a>\u003Cbr />"
+        "message": "The application supports all hardware that can run u360gts. Check Firmware Flasher for full list of hardware.\u003Cbr>\u003Cbr>The firmware source code can be downloaded from \u003Ca href=\"https://github.com/raul-ortega/u360gts\" title=\"www.github.com\" target=\"_blank\">here\u003C/a>\u003Cbr />The newest binary firmware image is available \u003Ca href=\"https://github.com/raul-ortega/u360gts/releases\" title=\"www.github.com\" target=\"_blank\">here\u003C/a>\u003Cbr />\u003Cbr />Latest \u003Ca href=\"https://www.silabs.com/developer-tools/usb-to-uart-bridge-vcp-drivers\" title=\"http://www.silabs.com\" target=\"_blank\">CP210x Drivers\u003C/a> can be downloaded from \u003Ca href=\"https://www.silabs.com/developer-tools/usb-to-uart-bridge-vcp-drivers\" title=\"http://www.silabs.com\" target=\"_blank\">here\u003C/a>\u003Cbr />Latest \u003Ca href=\"https://www.st.com/en/development-tools/stsw-stm32102.html\" title=\"http://www.st.com\" target=\"_blank\">STM USB VCP Drivers\u003C/a> can be downloaded from \u003Ca href=\"https://www.st.com/en/development-tools/stsw-stm32102.html\" title=\"http://www.st.com\" target=\"_blank\">here\u003C/a>\u003Cbr />Latest \u003Ca href=\"http://zadig.akeo.ie/\" title=\"http://zadig.akeo.ie\" target=\"_blank\">Zadig\u003C/a> for Windows USB driver installation can be downloaded from \u003Ca href=\"http://zadig.akeo.ie/\" title=\"http://zadig.akeo.ie\" target=\"_blank\">here\u003C/a>\u003Cbr />"
     },
     "deviceReady": {
         "message": "Device - \u003Cspan class=\"message-positive\">Ready\u003C/span>"
@@ -916,6 +922,9 @@
     },
     "disconnect": {
         "message": "Disconnect"
+    },
+    "disconnectTimeout": {
+        "message": "Disconnect timed out, \u003Cspan class=\"message-negative\">forcing close\u003C/span>"
     },
     "eeprom_saved_ok": {
         "message": "EEPROM \u003Cspan class=\"message-positive\">saved\u003C/span>"
@@ -1144,6 +1153,24 @@
     },
     "featureVTX": {
         "message": "Video Transmitter"
+    },
+    "fileDialogSaved": {
+        "message": "Saved to $1"
+    },
+    "fileDialogSaveTitle": {
+        "message": "Save file"
+    },
+    "filePathDialogHint": {
+        "message": "The file picker dialog is not available in this runtime. Enter the full path of the file:"
+    },
+    "filePathDialogNotFound": {
+        "message": "File not found: $1"
+    },
+    "filePathDialogOpen": {
+        "message": "Open"
+    },
+    "filePathDialogTitle": {
+        "message": "Open file"
     },
     "firmwareFlasherBaudRate": {
         "message": "Baud Rate"
@@ -1822,6 +1849,21 @@
     },
     "logActionShow": {
         "message": "Show Log"
+    },
+    "logActionShowWindow": {
+        "message": "Open Log Window"
+    },
+    "logWindowTitle": {
+        "message": "Configurator Log"
+    },
+    "logWindowExport": {
+        "message": "Export"
+    },
+    "logWindowExported": {
+        "message": "Log exported to $1"
+    },
+    "logWindowExportFailed": {
+        "message": "Log export failed: $1"
     },
     "loggingAutomaticallyRetained": {
         "message": "Automatically loaded previous log file: \u003Cstrong>$1\u003C/strong>"
@@ -3382,6 +3424,9 @@
     "tabAdjustments": {
         "message": "Adjustments"
     },
+    "tabAdvanced": {
+        "message": "Advanced"
+    },
     "tabAuxiliary": {
         "message": "Modes"
     },
@@ -3399,6 +3444,9 @@
     },
     "tabGPS": {
         "message": "GPS"
+    },
+    "tabGpsHome": {
+        "message": "GPS & Home"
     },
     "tabHelp": {
         "message": "Documentation & Support"
@@ -3460,6 +3508,15 @@
     "tabSwitchWaitForOperation": {
         "message": "You \u003Cspan class=\"message-negative\">can't\u003C/span> do this right now, please wait for current operation to finish ..."
     },
+    "tabTelemetry": {
+        "message": "Telemetry"
+    },
+    "tabTilt": {
+        "message": "Tilt"
+    },
+    "tabTracking": {
+        "message": "Tracking"
+    },
     "tabTransponder": {
         "message": "Race Transponder"
     },
@@ -3509,10 +3566,7 @@
         "message": "EEPROM \u003Cspan class=\"message-positive\">saved\u003C/span>"
     },
     "transponderHelp1": {
-        "message": "Configure your transponder code here.  Note: Only valid codes will be recognised by race timing systems.  Valid transponder codes can be obtained from \u003Ca href=\"http://seriouslypro.com/transponder-codes\" target=\"_blank\">Seriously Pro\u003C/a>."
-    },
-    "transponderHelp2": {
-        "message": "For more information please visit \u003Ca href=\"http://www.arcitimer.com/\" title=\"aRCiTimer\" target=\"_blank\">aRCiTimer site\u003C/a>"
+        "message": "Configure your transponder code here.  Note: Only valid codes will be recognised by race timing systems.  Valid transponder codes can be obtained from your race timing system provider."
     },
     "transponderHelp3": {
         "message": "For more information please visit \u003Ca href=\"https://github.com/polyvision/EasyRaceLapTimer\" title=\"aRCiTimer\" target=\"_blank\">EasyRaceLapTimer site\u003C/a>"
@@ -3580,6 +3634,9 @@
     },
     "tabSim": {
         "message": "Simulator"
+    },
+    "simulationNotConnected": {
+        "message": "Simulation not started: \u003Cspan class=\"message-negative\">no serial connection\u003C/span>. Connect to the tracker first."
     },
     "simMode": {
         "message": "Simulator Mode"
@@ -3663,7 +3720,16 @@
         "message": "Offset (degrees)"
     },
     "configurationMagCalibrationStartedLogMessage": {
-        "message": "MAG calibración started"
+        "message": "MAG calibration started"
+    },
+    "configurationDebugMode": {
+        "message": "Debug mode"
+    },
+    "debugModeEnabled": {
+        "message": "Debug mode enabled: the firmware calibration output will be shown in this log"
+    },
+    "debugModeDisabled": {
+        "message": "Debug mode disabled"
     },
     "configurationPan": {
         "message": "PAN Servo"
@@ -3723,7 +3789,7 @@
         "message": "Maximum Allowed Angle (degrees)"
     },
     "featureDebug": {
-        "message": "Debug (Only exprets)"
+        "message": "Debug (Only experts)"
     },
     "featureEnabled": {
         "message": "Enabled"
@@ -3773,6 +3839,9 @@
     },
     "settingsDisplay": {
         "message": "Display"
+    },
+    "settingsOledType": {
+        "message": "OLED Type"
     },
     "settingsGPS": {
         "message": "Local GPS"
@@ -3852,6 +3921,18 @@
     "settingsEASINGMinAngle": {
         "message": "Min Angle (1 - 10º)"
     },
+    "settingsTiltCompensation": {
+        "message": "Tilt Compensation"
+    },
+    "settingsTiltMinAngle": {
+        "message": "Minimum Tilt Angle (-90 - 0, 0 = never below the horizon)"
+    },
+    "settingsTiltCompLimit": {
+        "message": "Tilt Compensation Limit (0 - 90, 0 = limit disabled)"
+    },
+    "settingsTiltCompLimitNote": {
+        "message": "High limit values approach a degeneracy of the compensation formula near a pitch of ±90 degrees."
+    },
 	"settingsSOFTSERIAL": {
         "message": "Softserial Ports"
     },
@@ -3893,5 +3974,167 @@
     },
 	"settingsSave": {
         "message": "Save"
+    },
+	"configurationShowCalibCharts": {
+        "message": "Calibration charts"
+    },
+	"calibWindowTitle": {
+        "message": "Calibration Charts"
+    },
+	"calibWindowExport": {
+        "message": "Export report"
+    },
+	"calibWindowReset": {
+        "message": "Reset"
+    },
+	"calibSectionAcquisition": {
+        "message": "Acquisition"
+    },
+	"calibSectionCorrection": {
+        "message": "Correction"
+    },
+	"calibSectionSummary": {
+        "message": "Summary & verification"
+    },
+	"calibNoData": {
+        "message": "No calibration data yet. Enable debug mode and run a mag calibration."
+    },
+	"calibChartTrajectory": {
+        "message": "Magnetic trajectory (360°)"
+    },
+	"calibChartDa": {
+        "message": "Angle gate: da per reading"
+    },
+	"calibChartCumulative": {
+        "message": "Cumulative rotation (abs vs net)"
+    },
+	"calibChartDistance": {
+        "message": "Distance gate"
+    },
+	"calibChartCentered": {
+        "message": "Centered samples + ellipse + circle"
+    },
+	"calibChartCorrected": {
+        "message": "Corrected samples on the circle"
+    },
+	"calibChartRadial": {
+        "message": "Radial spread before/after"
+    },
+	"calibChartSoftIron": {
+        "message": "softIron matrix action"
+    },
+	"calibReadingN": {
+        "message": "Reading #"
+    },
+	"calibAcceptedSample": {
+        "message": "Accepted sample"
+    },
+	"calibSample": {
+        "message": "Sample"
+    },
+	"calibReadings": {
+        "message": "Readings"
+    },
+	"calibAccepted": {
+        "message": "Accepted samples"
+    },
+	"calibAbsRotation": {
+        "message": "Absolute rotation"
+    },
+	"calibNetRotation": {
+        "message": "Net rotation"
+    },
+	"calibHardIron": {
+        "message": "Hard iron (magZero)"
+    },
+	"calibCircleRadius": {
+        "message": "Circle radius"
+    },
+	"calibGuard": {
+        "message": "Guard (sd2<sd1)"
+    },
+	"calibGuardKeeps": {
+        "message": "keeps matrix"
+    },
+	"calibGuardResets": {
+        "message": "would reset to identity"
+    },
+	"calibReportTitle": {
+        "message": "Magnetic calibration report"
+    },
+	"calibReportDate": {
+        "message": "Date"
+    },
+	"calibReportBoard": {
+        "message": "Board"
+    },
+	"calibReportFirmware": {
+        "message": "Firmware"
+    },
+	"calibReportSummary": {
+        "message": "Summary"
+    },
+	"calibReportQuantity": {
+        "message": "Quantity"
+    },
+	"calibReportValue": {
+        "message": "Value"
+    },
+	"calibReportMaxError": {
+        "message": "Max error"
+    },
+	"calibReportVerification": {
+        "message": "Numerical verification"
+    },
+	"calibReportLog": {
+        "message": "Raw debug log"
+    },
+	"calibReportExported": {
+        "message": "Calibration report saved to $1"
+    },
+	"calibReportExportFailed": {
+        "message": "Failed to save calibration report: $1"
+    },
+	"calibFigAcquisition": {
+        "message": "Acquisition"
+    },
+	"calibFigAcquisitionGate": {
+        "message": "Acceptance gate"
+    },
+	"calibFigCumulative": {
+        "message": "Cumulative rotation"
+    },
+	"calibFigCentered": {
+        "message": "Centered samples, ellipse and target circle"
+    },
+	"calibFigCorrected": {
+        "message": "Corrected samples"
+    },
+	"calibFigRadial": {
+        "message": "Radial spread before/after"
+    },
+	"calibWindowLoad": {
+        "message": "Load log"
+    },
+	"calibLogLoaded": {
+        "message": "Calibration log loaded: $1 lines"
+    },
+	"calibLogNoData": {
+        "message": "No calibration data in that file"
+    },
+	"calibLogLoadFailed": {
+        "message": "Failed to load calibration log: $1"
+    },
+	"calibThMin": {
+        "message": "min"
+    },
+	"calibThGlitch": {
+        "message": "glitch"
+    },
+	"calibThSuccess": {
+        "message": "success"
+    },
+	"calibThGate": {
+        "message": "gate"
     }
 }

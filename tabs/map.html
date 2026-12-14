@@ -10,12 +10,31 @@
         margin: 0px;
         padding: 0px;
       }
+      #provider-picker {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        z-index: 10;
+        background: rgba(255, 255, 255, 0.85);
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        padding: 3px 6px;
+        font: 12px sans-serif;
+        color: #333;
+      }
+      #provider-picker select {
+        font: 12px sans-serif;
+      }
     </style>
     
     <link type="text/css" rel="stylesheet" href="/js/libraries/openlayer/css/ol.css"/>
   </head>
   <body>
     <div id="map" class="map"></div>
+    <div id="provider-picker">
+      <label for="map-provider-select">Basemap:</label>
+      <select id="map-provider-select"></select>
+    </div>
     <div id="overlay" style="background-color: yellow; width: 20px; height: 20px; border-radius: 10px;"></div>
     <script src="/js/libraries/openlayer/build/ol.js"></script>
     <script src="/js/tabs/map.js"></script>

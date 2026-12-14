@@ -1,0 +1,228 @@
+<div class="tab-configuration toolbar_fixed_bottom">
+    <div class="content_wrapper">
+
+        <div class="tab_title" i18n="tabSetup">Setup</div>
+
+        <div class="leftWrapper">
+
+            <div class="config-section gui_box grey">
+                <div class="gui_box_titlebar">
+                    <div class="spacer_box_title" i18n="configurationPan"></div>
+                </div>
+                <div class="spacer_box">
+
+                    <div class="number">
+                        <input type="range" id="pan-slider" name="pan-slider" min="0" max="360" style="width:80%;" value="0" data-rangeslider />
+
+                        <div style="left:0;float:right;">
+                            <input type="number" id="pan-output" name="pan-output" min="0" max="360" value="0" style="margin-right: 0;" />
+                        </div>
+                    </div>
+					
+                    <div class="number">
+                        <label for="pan_calibration_pulse-spinner" style="left:0;" i18n="configurationPanCalibrationPulse"></label>
+
+                        <div style="left:0;float:right;">
+                            <input type="number" id="pan_calibration_pulse-spinner" name="pan_calibration_pulse-spinner" min="0" max="3000" style="margin-right: 0;" />
+                        </div>
+                    </div>				
+				
+                    <div class="default_btn">
+                        <div style="left:0;float:right;">
+                            <a id="calibrate_pan" class="calibratePan" href="#" i18n="configurationCalibratePanButton"></a>
+                        </div>
+                    </div>
+
+                    <div class="checkbox">
+                        <label for="pan0_calibrated-checkbox" style="left:0;" i18n="configurationPanCalibrated"></label>
+
+                        <div style="left:0;float:right;">
+                            <input type="checkbox" id="pan0_calibrated-checkbox" name="pan0_calibrated-checkbox" class="toggle" />
+                        </div>
+                    </div>
+
+					<div class="checkbox">
+                        <label for="pan_inverted-checkbox" style="left:0;" i18n="configurationPanInverted"></label>
+
+                        <div style="left:0;float:right;">
+                            <input type="checkbox" id="pan_inverted-checkbox" name="pan_inverted-checkbox" class="toggle" />
+                        </div>
+                    </div>
+					
+                    <div class="number">
+                        <label for="pan0-spinner" style="left:0;" i18n="configurationPan0"></label>
+
+                        <div style="left:0;float:right;">
+                            <input type="number" id="pan0-spinner" name="pan0-spinner" min="0" max="3000" style="margin-right: 0;" />
+                        </div>
+                    </div>
+
+                    <div class="number">
+                        <label for="min_pan_speed-spinner" style="left:0;" i18n="configurationPanMinSpeed"></label>
+
+                        <div style="left:0;float:right;">
+                            <input type="number" id="min_pan_speed-spinner" name="min_pan_speed-spinner" min="0" max="100" style="margin-right: 0;" />
+                        </div>
+                    </div>
+
+                </div>
+
+
+            </div>
+
+            <div class="config-section gui_box grey">
+                <div class="gui_box_titlebar">
+                    <div class="spacer_box_title" i18n="configurationTilt"></div>
+                </div>
+                <div class="spacer_box">
+                    <div class="number">
+                        <input type="range" id="tilt-slider" name="tilt-slider" min="0" max="90" style="width:80%;" value="0" data-rangeslider />
+                        <div style="left:0;float:right;">
+                            <input type="number" id="tilt-output" name="tilt-output" min="0" max="90" value="0" style="margin-right: 0;" />
+                        </div>
+
+                    </div>
+
+                    <div class="number">
+                        <label for="tilt0-spinner" style="left:0;" i18n="configurationTilt0"></label>
+
+                        <div style="left:0;float:right;">
+                            <input type="number" id="tilt0-spinner" name="tilt0-spinner" min="0" max="3000" style="margin-right: 0;" />
+                        </div>
+                    </div>
+
+                    <div class="number">
+                        <label for="tilt90-spinner" style="left:0;" i18n="configurationTilt90"></label>
+
+                        <div style="left:0;float:right;">
+                            <input type="number" id="tilt90-spinner" name="tilt90-spinner" min="0" max="3000" style="margin-right: 0;" />
+                        </div>
+                    </div>
+
+                    <div class="number">
+                        <label for="tilt_max_angle-spinner" style="left:0;" i18n="configurationTiltMaxAngle"></label>
+
+                        <div style="left:0;float:right;">
+                            <input type="number" id="tilt_max_angle-spinner" name="tilt_max_angle-spinner" min="0" max="90" style="margin-right: 0;" />
+                        </div>
+                    </div>	
+					
+                </div>
+            </div>
+
+        </div>
+
+        <div class="rightWrapper">
+
+            <div class="config-section gui_box grey">
+                <div class="gui_box_titlebar">
+                    <div class="spacer_box_title" i18n="configurationMag"></div>
+                </div>
+                <div class="spacer_box">
+
+                    <div class="default_btn">
+                        <div style="left:0;float:right;">
+                            <a id="calibrate_mag" class="calibrateMag" href="#" i18n="configurationCalibrateMagButton"></a>
+                        </div>
+                    </div>
+
+                    <div class="checkbox">
+                        <label for="debugModeToggle" style="left:0;" i18n="configurationDebugMode"></label>
+
+                        <div style="left:0;float:right;">
+                            <input type="checkbox" id="debugModeToggle" name="debugModeToggle" class="toggle" />
+                        </div>
+                    </div>
+
+                    <div class="default_btn">
+                        <div style="left:0;float:right;">
+                            <a id="showcalibwindow" href="#" i18n="configurationShowCalibCharts"></a>
+                        </div>
+                    </div>
+
+                    <div class="checkbox">
+                        <label for="mag_calibrated-checkbox" i18n="configurationMagCalibratedCheckbox" ></label>
+
+                        <div style="left:0;float:right;">
+                            <input type="checkbox" id="mag_calibrated-checkbox" name="mag_calibrated-checkbox" class="toggle" />
+                        </div>
+                    </div>
+
+                    <div class="number">
+                        <label for="offset-spinner">
+                            <span class="alignicon yaw" style="padding-left: 6px;"></span>
+                            <span i18n="configurationMagOffset"></span>
+                        </label>
+
+                        <div style="left:0;float:right;">
+                            <input type="number" id="offset-spinner" name="board_align_yaw" step="1" min="-360" max="360" value="0" style="margin-right: 0;" />
+                        </div>
+                    </div>
+					
+					<div class="number">
+                        <label for="mag_declination-spinner" style="left:0;" i18n="settingsMagneticDeclination"></label>
+                        <input type="number" id="mag_declination-spinner" name="mag_declination-spinner" value="0" min="-18000" max="18000" style="float:right;margin-right: 0px;" />
+                    </div>
+
+                    <div class="select">
+                        <label for="align_mag-select" style="left:0;" i18n="configurationSensorAlignmentMag"></label>
+
+                        <select name="align_mag-select" id="align_mag-select" style="float:right; width: 160px;">
+                            <option value="DEFAULT" i18n="configurationSensorAlignmentDefaultOption">Default</option>
+                            <option value="CW0">CW0</option>
+                            <option value="CW90">CW90</option>
+                            <option value="CW180">CW180</option>
+                            <option value="CW270">CW270</option>
+                            <option value="CW0FLIP">CW0FLIP</option>
+                            <option value="CW90FLIP">CW90FLIP</option>
+                            <option value="CW180FLIP">CW180FLIP</option>
+                            <option value="CW270FLIP">CW270FLIP</option>
+                        </select>
+                    </div>
+					
+                </div>
+            </div>
+
+            <div class="config-section gui_box grey">
+                <div class="gui_box_titlebar">
+                    <div class="spacer_box_title" i18n="configurationBoardAlignment"></div>
+                </div>
+                <div class="spacer_box">
+
+                    <div class="number">
+                        <label for="align_board_roll-spinner" style="left:0;" i18n="configurationBoardAlignmentRoll"></label>
+
+                        <div style="left:0;float:right;">
+                            <input type="number" id="align_board_roll-spinner" name="align_board_roll-spinner" step="1" min="-180" max="360" value="0" style="margin-right: 0;" />
+                        </div>
+                    </div>
+
+                    <div class="number">
+                        <label for="align_board_pitch-spinner" style="left:0;" i18n="configurationBoardAlignmentPitch"></label>
+
+                        <div style="left:0;float:right;">
+                            <input type="number" id="align_board_pitch-spinner" name="align_board_pitch-spinner" step="1" min="-180" max="360" value="0" style="margin-right: 0;" />
+                        </div>
+                    </div>
+
+                    <div class="number">
+                        <label for="align_board_yaw-spinner" style="left:0;" i18n="configurationBoardAlignmentYaw"></label>
+
+                        <div style="left:0;float:right;">
+                            <input type="number" id="align_board_yaw-spinner" name="align_board_yaw-spinner" step="1" min="-180" max="360" value="0" style="margin-right: 0;" />
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="clear-both"></div>
+
+    </div>
+    <div class="content_toolbar">
+        <div class="btn save_btn">
+            <a class="save" href="#" data-i18n="configurationButtonSave" id="configurationButtonSave" i18n="settingsSave"></a>
+        </div>
+    </div>
+</div>

@@ -361,53 +361,37 @@ TABS.firmware_flasher.initialize = function (callback) {
 
         // UI Hooks
         $('a.load_file').click(function () {
-            chrome.fileSystem.chooseEntry({type: 'openFile', accepts: [{extensions: ['hex']}]}, function (fileEntry) {
-                if (chrome.runtime.lastError) {
-                    console.error(chrome.runtime.lastError.message);
+            fileDialogOpenText({
+                accepts: [{extensions: ['hex']}],
+                onOpened: function (text) {
+                    // hide github info (if it exists)
+                    $('div.git_info').slideUp();
 
-                    return;
-                }
+                    if (text.length > 1048576) { // 1 MB
+                        // dont allow reading files bigger then 1 MB
+                        console.log('File limit (1 MB) exceeded, aborting');
+                        return;
+                    }
 
-                // hide github info (if it exists)
-                $('div.git_info').slideUp();
+                    console.log('File loaded');
 
-                chrome.fileSystem.getDisplayPath(fileEntry, function (path) {
-                    console.log('Loading file from: ' + path);
+                    intel_hex = text;
 
-                    fileEntry.file(function (file) {
-                        var reader = new FileReader();
+                    parse_hex(intel_hex, function (data) {
+                        parsed_hex = data;
 
-                        reader.onprogress = function (e) {
-                            if (e.total > 1048576) { // 1 MB
-                                // dont allow reading files bigger then 1 MB
-                                console.log('File limit (1 MB) exceeded, aborting');
-                                reader.abort();
-                            }
-                        };
+                        if (parsed_hex) {
+                            $('a.flash_firmware').removeClass('disabled');
 
-                        reader.onloadend = function(e) {
-                            if (e.total != 0 && e.total == e.loaded) {
-                                console.log('File loaded');
-
-                                intel_hex = e.target.result;
-
-                                parse_hex(intel_hex, function (data) {
-                                    parsed_hex = data;
-
-                                    if (parsed_hex) {
-                                        $('a.flash_firmware').removeClass('disabled');
-
-                                        $('span.progressLabel').text(i18n.getMessage('firmwareFlasherFirmwareLocalLoaded', parsed_hex.bytes_total));
-                                    } else {
-                                        $('span.progressLabel').text(i18n.getMessage('firmwareFlasherHexCorrupted'));
-                                    }
-                                });
-                            }
-                        };
-
-                        reader.readAsText(file);
+                            $('span.progressLabel').text(i18n.getMessage('firmwareFlasherFirmwareLocalLoaded', parsed_hex.bytes_total));
+                        } else {
+                            $('span.progressLabel').text(i18n.getMessage('firmwareFlasherHexCorrupted'));
+                        }
                     });
-                });
+                },
+                onError: function (message) {
+                    console.error(message);
+                }
             });
         });
 
@@ -501,47 +485,14 @@ TABS.firmware_flasher.initialize = function (callback) {
 
         $(document).on('click', 'span.progressLabel a.save_firmware', function () {
             var summary = $('select[name="firmware_version"] option:selected').data('summary');
-            chrome.fileSystem.chooseEntry({type: 'saveFile', suggestedName: summary.file, accepts: [{extensions: ['hex']}]}, function (fileEntry) {
-                if (chrome.runtime.lastError) {
-                    console.error(chrome.runtime.lastError.message);
-                    return;
-                }
 
-                chrome.fileSystem.getDisplayPath(fileEntry, function (path) {
+            fileDialogSave({
+                suggestedName: summary.file,
+                accepts: [{extensions: ['hex']}],
+                content: intel_hex,
+                onSaved: function (path) {
                     console.log('Saving firmware to: ' + path);
-
-                    // check if file is writable
-                    chrome.fileSystem.isWritableEntry(fileEntry, function (isWritable) {
-                        if (isWritable) {
-                            var blob = new Blob([intel_hex], {type: 'text/plain'});
-
-                            fileEntry.createWriter(function (writer) {
-                                var truncated = false;
-
-                                writer.onerror = function (e) {
-                                    console.error(e);
-                                };
-
-                                writer.onwriteend = function() {
-                                    if (!truncated) {
-                                        // onwriteend will be fired again when truncation is finished
-                                        truncated = true;
-                                        writer.truncate(blob.size);
-
-                                        return;
-                                    }
-                                };
-
-                                writer.write(blob);
-                            }, function (e) {
-                                console.error(e);
-                            });
-                        } else {
-                            console.log('You don\'t have write permissions for this file, sorry.');
-                            GUI.log(i18n.getMessage('firmwareFlasherWritePermissions'));
-                        }
-                    });
-                });
+                }
             });
         });
 

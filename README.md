@@ -42,6 +42,13 @@ u360gts configurator has been translated into several languages. The application
 
 If you prefer to have the application in English or any other language, you can select your desired language in the options menu of the application.
 
+## Compass calibration charts
+
+Since 4.4.0-RC6 the configurator shows live charts of the magnetometer
+calibration and exports a self-contained Markdown report. See
+[docs/calibration-charts.md](docs/calibration-charts.md) for the step-by-step
+usage, the report description and good/acceptable/bad reference examples.
+
 ## How To Get Help:
 
 - [Submitting a new issue](https://github.com/raul-ortega/u360gts-configurator/issues)

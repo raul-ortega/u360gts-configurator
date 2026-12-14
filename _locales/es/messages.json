@@ -527,6 +527,9 @@
     "configurationGyroUse32kHzHelp": {
         "message": "La frecuencia de actualización de 32 kHz sólo es posible si el chip del giro lo soporta (actualmente MPU6500, MPU9259 e ICM20xxx si están conectados sobre SPI). Ante la duda, consulta la especificación de tu placa."
     },
+    "configurationHome": {
+        "message": "Home"
+    },
     "configurationLoopTime": {
         "message": "Tiempo de Ciclo del Controlador de Vuelo"
     },
@@ -547,6 +550,9 @@
     },
     "configurationPersonalization": {
         "message": "Personalización"
+    },
+    "configurationPID": {
+        "message": "PID"
     },
     "configurationPidProcessDenom": {
         "message": "PID, frecuencia del ciclo"
@@ -777,25 +783,25 @@
         "message": "Contribuir"
     },
     "defaultContributingText": {
-        "message": "Si quieres ayudar a hacer u360gts incluso mejor puedes hacerlo de diferentes maneras, incluyendo:\u003Cbr />\u003Cul>\u003Cli>Responder a preguntas de otros usuarios en foros y redes sociales.\u003C/li>\u003Cli>Contribuyendo con código al firmware y al configurador- nuevas funcionalidades, correcciones, mejoras.\u003C/li>\u003Cli>Testeando \u003Ca href=\"https://github.com/raul-ortega/u360gts/pulls\" target=\"_blank\">nuevas funcionalidades/correcciones\u003C/a> y comentando resultados.\u003C/li>\u003Cli>Ayudando con \u003Ca href=\"https://github.com/raul-ortega/u360gts/issues\" target=\"_blank\">problemas y opinando sobre las solicitudes de funcionalidades\u003C/a>.\u003C/li>\u003Cli>Colaborando en \u003Ca href=\"https://crowdin.com/project/u360gts-configurator\" target=\"_blank\">la traducción de la aplicación del configurador\u003C/a> a tu idioma.\u003C/li>\u003Cli>Ayudando en el \u003Ca href=\"http://www.zonafpv.com/foro/estacion-de-tierra/u360gts-seguidor-de-antena-de-rotacion-continua-360o/\" target=\"_blank\">foro de ZONA FPV\u003C/a> a otros usuarios en la fabricación y puesta a punto de su seguidor de antena.\u003C/li>\u003Cli>\u003C/li>\u003C/ul>"
+        "message": "Si quieres ayudar a hacer u360gts incluso mejor puedes hacerlo de diferentes maneras, incluyendo:\u003Cbr />\u003Cul>\u003Cli>Responder a preguntas de otros usuarios en foros y redes sociales.\u003C/li>\u003Cli>Contribuyendo con código al firmware y al configurador- nuevas funcionalidades, correcciones, mejoras.\u003C/li>\u003Cli>Testeando \u003Ca href=\"https://github.com/raul-ortega/u360gts/pulls\" target=\"_blank\">nuevas funcionalidades/correcciones\u003C/a> y comentando resultados.\u003C/li>\u003Cli>Ayudando con \u003Ca href=\"https://github.com/raul-ortega/u360gts/issues\" target=\"_blank\">problemas y opinando sobre las solicitudes de funcionalidades\u003C/a>.\u003C/li>\u003Cli>Colaborando en \u003Ca href=\"https://crowdin.com/project/u360gts-configurator\" target=\"_blank\">la traducción de la aplicación del configurador\u003C/a> a tu idioma.\u003C/li>\u003Cli>Ayudando en el \u003Ca href=\"https://www.zonafpv.com/\" target=\"_blank\">foro de ZONA FPV\u003C/a> a otros usuarios en la fabricación y puesta a punto de su seguidor de antena.\u003C/li>\u003Cli>\u003C/li>\u003C/ul>"
     },
     "defaultDocumentation": {
         "message": "La documentación de u360gts está disponible en las notas de la versión y en la wiki.\u003Cbr />\u003Cbr />"
     },
     "defaultDocumentation1": {
-        "message": "La wiki de u360gts es un gran recurso de información, puedes encontrarla \u003Ca href=\"https://github.com/raul-ortega/u360gts/blob/master/wiki/index.md\" target=\"_blank\">aquí\u003C/a>."
+        "message": "La wiki de u360gts es un gran recurso de información, puedes encontrarla \u003Ca href=\"https://github.com/raul-ortega/u360gts/blob/master/docs/README.md\" target=\"_blank\">aquí\u003C/a>."
     },
     "defaultDocumentation2": {
         "message": "Las notas de la versión del firmware pueden leerse en la página de versiones de GitHub, \u003Ca href=\"https://github.com/raul-ortega/u360gts/releases\" target=\"_blank\">aquí\u003C/a>."
     },
 	"defaultDocumentation3": {
-        "message": "Los esquemas de cableado para las distintas controladoras se encuentran \u003Ca href=\"https://github.com/raul-ortega/u360gts/blob/master/wiki/install-wiring-schematics.md\" target=\"_blank\">aquí\u003C/a>."
+        "message": "Los esquemas de cableado para las distintas controladoras se encuentran \u003Ca href=\"https://github.com/raul-ortega/u360gts/blob/master/docs/install-wiring-schematics.md\" target=\"_blank\">aquí\u003C/a>."
     },
     "defaultDocumentation4": {
         "message": "Los archivos STL de la mecánica impresa 3D se encuentran \u003Ca href=\"https://www.thingiverse.com/thing:3203850\" target=\"_blank\">aquí\u003C/a>."
     },
     "defaultDocumentation5": {
-        "message": "La lista de componentes completa se encuetnra \u003Ca href=\"https://github.com/raul-ortega/u360gts/blob/master/wiki/hardware-list-of-components.md\" target=\"_blank\">aquí\u003C/a>."
+        "message": "La lista de componentes completa se encuentra \u003Ca href=\"https://github.com/raul-ortega/u360gts/blob/master/docs/hardware-list-of-components.md\" target=\"_blank\">aquí\u003C/a>."
     },
     "defaultDocumentationHead": {
         "message": "Documentación / Manual"
@@ -816,13 +822,13 @@
         "message": "Para soporte por favor busca primero en los foros y en la wiki o contacta con tu vendedor.\u003Cbr />\u003Cbr />"
     },
     "defaultSupport1": {
-        "message": "\u003Ca href=\"https://github.com/raul-ortega/u360gts/blob/master/wiki/index.md\" target=\"_blank\">Wiki de u360gts\u003C/a>"
+        "message": "\u003Ca href=\"https://github.com/raul-ortega/u360gts/blob/master/docs/README.md\" target=\"_blank\">Wiki de u360gts\u003C/a>"
     },
     "defaultSupport2": {
         "message": "\u003Ca href=\"https://www.facebook.com/groups/u360gts\" target=\"_blank\">Grupo Facebook u360gts\u003C/a>"
     },
     "defaultSupport3": {
-        "message": "\u003Ca href=\"https://www.zonafpv.com/foro/estacion-de-tierra/u360gts-seguidor-de-antena-de-rotacion-continua-360o\" target=\"_blank\">Foro de ZONA FPV\u003C/a>"
+        "message": "\u003Ca href=\"https://www.zonafpv.com/\" target=\"_blank\">Foro de ZONA FPV\u003C/a>"
     },
     "defaultSupport4": {
         "message": "\u003Ca href=\"https://github.com/raul-ortega/u360gts\" target=\"_blank\">GitHub\u003C/a>"
@@ -846,7 +852,7 @@
         "message": "Bienvenido a \u003Cstrong>u360gts - configurator\u003C/strong>, una utilidad diseñada para simplificar el actualizar, configurar y ajustar tu seguidor de antena."
     },
     "defaultWelcomeText": {
-        "message": "La aplicación soporta todo el hardware que puede ejecutar u360gts. Mira el apartado Instalar Firmware para una lista completa del hardware.\u003Cbr>\u003Cbr> \u003Cb> Firmware\u003C/b>\u003Cbr />\u003Cbr />El código fuente del firmware puede descargarse desde \u003Ca href=\"https://github.com/raul-ortega/u360gts\" title=\"www.github.com\" target=\"_blank\">aquí\u003C/a>\u003Cbr />La imagen binaria más reciente del firmware está disponible \u003Ca href=\"https://github.com/raul-ortega/u360gts/releases\" title=\"www.github.com\" target=\"_blank\">aquí\u003C/a>\u003Cbr />\u003Cbr />\u003Cb> Drivers\u003C/b>\u003Cbr />\u003Cbr />Los últimos \u003Ca href=\"http://www.silabs.com/products/mcu/pages/usbtouartbridgevcpdrivers.aspx\" title=\"http://www.silabs.com\" target=\"_blank\">Drivers CP210x\u003C/a> pueden descargarse desde \u003Ca href=\"http://www.silabs.com/products/mcu/pages/usbtouartbridgevcpdrivers.aspx\" title=\"http://www.silabs.com\" target=\"_blank\">aquí\u003C/a>\u003Cbr />Los últimos \u003Ca href=\"http://www.st.com/web/en/catalog/tools/PF257938\" title=\"http://www.st.com\" target=\"_blank\">Drivers STM USB VCP\u003C/a> pueden descargarse desde \u003Ca href=\"http://www.st.com/web/en/catalog/tools/PF257938\" title=\"http://www.st.com\" target=\"_blank\">aquí\u003C/a>\u003Cbr />Ultimo driver \u003Ca href=\"http://zadig.akeo.ie/\" title=\"http://zadig.akeo.ie\" target=\"_blank\">Zadig\u003C/a> para instalación del driver USB de Windows puede descargarse desde \u003Ca href=\"http://zadig.akeo.ie/\" title=\"http://zadig.akeo.ie\" target=\"_blank\">aquí\u003C/a>\u003Cbr />"
+        "message": "La aplicación soporta todo el hardware que puede ejecutar u360gts. Mira el apartado Instalar Firmware para una lista completa del hardware.\u003Cbr>\u003Cbr> \u003Cb> Firmware\u003C/b>\u003Cbr />\u003Cbr />El código fuente del firmware puede descargarse desde \u003Ca href=\"https://github.com/raul-ortega/u360gts\" title=\"www.github.com\" target=\"_blank\">aquí\u003C/a>\u003Cbr />La imagen binaria más reciente del firmware está disponible \u003Ca href=\"https://github.com/raul-ortega/u360gts/releases\" title=\"www.github.com\" target=\"_blank\">aquí\u003C/a>\u003Cbr />\u003Cbr />\u003Cb> Drivers\u003C/b>\u003Cbr />\u003Cbr />Los últimos \u003Ca href=\"https://www.silabs.com/developer-tools/usb-to-uart-bridge-vcp-drivers\" title=\"http://www.silabs.com\" target=\"_blank\">Drivers CP210x\u003C/a> pueden descargarse desde \u003Ca href=\"https://www.silabs.com/developer-tools/usb-to-uart-bridge-vcp-drivers\" title=\"http://www.silabs.com\" target=\"_blank\">aquí\u003C/a>\u003Cbr />Los últimos \u003Ca href=\"https://www.st.com/en/development-tools/stsw-stm32102.html\" title=\"http://www.st.com\" target=\"_blank\">Drivers STM USB VCP\u003C/a> pueden descargarse desde \u003Ca href=\"https://www.st.com/en/development-tools/stsw-stm32102.html\" title=\"http://www.st.com\" target=\"_blank\">aquí\u003C/a>\u003Cbr />Ultimo driver \u003Ca href=\"http://zadig.akeo.ie/\" title=\"http://zadig.akeo.ie\" target=\"_blank\">Zadig\u003C/a> para instalación del driver USB de Windows puede descargarse desde \u003Ca href=\"http://zadig.akeo.ie/\" title=\"http://zadig.akeo.ie\" target=\"_blank\">aquí\u003C/a>\u003Cbr />"
     },
     "deviceReady": {
         "message": "Dispositivo - \u003Cspan class=\"message-positive\">Preparado\u003C/span>"
@@ -898,6 +904,9 @@
     },
     "disconnect": {
         "message": "Desconectar"
+    },
+    "disconnectTimeout": {
+        "message": "Se agotó el tiempo de espera al desconectar, \u003Cspan class=\"message-negative\">forzando el cierre\u003C/span>"
     },
     "eeprom_saved_ok": {
         "message": "EEPROM  \u003Cspan class=\"message-positive\">guardada\u003C/span>"
@@ -1124,6 +1133,24 @@
     "featureVTX": {
         "message": "Transmisor de Vídeo"
     },
+    "fileDialogSaved": {
+        "message": "Guardado en $1"
+    },
+    "fileDialogSaveTitle": {
+        "message": "Guardar fichero"
+    },
+    "filePathDialogHint": {
+        "message": "El diálogo de selección de ficheros no está disponible en este runtime. Introduce la ruta completa del fichero:"
+    },
+    "filePathDialogNotFound": {
+        "message": "Fichero no encontrado: $1"
+    },
+    "filePathDialogOpen": {
+        "message": "Abrir"
+    },
+    "filePathDialogTitle": {
+        "message": "Abrir fichero"
+    },
     "firmwareFlasherBaudRate": {
         "message": "Velocidad de Transmisión"
     },
@@ -1266,7 +1293,7 @@
         "message": "\u003Cstrong>Recuperación / Pérdida de comunicación\u003C/strong>"
     },
     "firmwareFlasherRecoveryText": {
-        "message": "Si has perdido la comunicación con tu placa sigue estos pasos para restaurar la comunicación: \u003Cul>\u003Cli>Apagar.\u003C/li>\u003Cli>Activar 'No reiniciar', activar 'Borrado completo del chip'.\u003C/li>\u003Cli>Unir los pins BOOT o pulsar el botón BOOT.\u003C/li>\u003Cli>Encender (el LED de actividad NO parpadeará si se hace correctamente).\u003C/li>\u003Cli>Instalar todos los drivers para STM32 y Zadig si es necesario (ver sección \u003Ca href=\"https://github.com/raul-ortega/u360gts/wiki/Installing-u360gts\"target=\"_blank\">Instalación por USB\u003C/a> del manual).\u003C/li>\u003Cli>Cerrar el Configurator, Cerrar todas las instancias en ejecución de chrome, Cerrar todas las aplicaciones Chrome, Reiniciar Configurator.\u003C/li>\u003Cli>Soltar botón BOOT si tu FC tiene uno.\u003C/li>\u003Cli>Instalar el firmware correcto (configurando la velocidad de transmisión si viene especificada en el manual de tu FC).\u003C/li>\u003Cli>Apagar.\u003C/li>\u003Cli>Liberar pins BOOT.\u003C/li>\u003Cli>Encender (el LED de actividad debe parpadear).\u003C/li>\u003Cli>Conectar normalmente.\u003C/li>\u003C/ul>"
+        "message": "Si has perdido la comunicación con tu placa sigue estos pasos para restaurar la comunicación: \u003Cul>\u003Cli>Apagar.\u003C/li>\u003Cli>Activar 'No reiniciar', activar 'Borrado completo del chip'.\u003C/li>\u003Cli>Unir los pins BOOT o pulsar el botón BOOT.\u003C/li>\u003Cli>Encender (el LED de actividad NO parpadeará si se hace correctamente).\u003C/li>\u003Cli>Instalar todos los drivers para STM32 y Zadig si es necesario (ver sección \u003Ca href=\"https://github.com/raul-ortega/u360gts/blob/master/docs/USB%20Flashing.md\"target=\"_blank\">Instalación por USB\u003C/a> del manual).\u003C/li>\u003Cli>Cerrar el Configurator, Cerrar todas las instancias en ejecución de chrome, Cerrar todas las aplicaciones Chrome, Reiniciar Configurator.\u003C/li>\u003Cli>Soltar botón BOOT si tu FC tiene uno.\u003C/li>\u003Cli>Instalar el firmware correcto (configurando la velocidad de transmisión si viene especificada en el manual de tu FC).\u003C/li>\u003Cli>Apagar.\u003C/li>\u003Cli>Liberar pins BOOT.\u003C/li>\u003Cli>Encender (el LED de actividad debe parpadear).\u003C/li>\u003Cli>Conectar normalmente.\u003C/li>\u003C/ul>"
     },
     "firmwareFlasherReleaseDate": {
         "message": "Fecha:"
@@ -1768,6 +1795,21 @@
     },
     "logActionShow": {
         "message": "Mostrar registro"
+    },
+    "logActionShowWindow": {
+        "message": "Abrir ventana de registro"
+    },
+    "logWindowTitle": {
+        "message": "Registro del configurador"
+    },
+    "logWindowExport": {
+        "message": "Exportar"
+    },
+    "logWindowExported": {
+        "message": "Registro exportado a $1"
+    },
+    "logWindowExportFailed": {
+        "message": "Error al exportar el registro: $1"
     },
     "loggingAutomaticallyRetained": {
         "message": "Cargado automáticamente archivo previo de registro: \u003Cstrong>$1\u003C/strong>"
@@ -3325,6 +3367,9 @@
     "tabAdjustments": {
         "message": "Correcciones"
     },
+    "tabAdvanced": {
+        "message": "Avanzado"
+    },
     "tabAuxiliary": {
         "message": "Modos"
     },
@@ -3342,6 +3387,9 @@
     },
     "tabGPS": {
         "message": "GPS"
+    },
+    "tabGpsHome": {
+        "message": "GPS y home"
     },
     "tabHelp": {
         "message": "Documentación y Soporte"
@@ -3386,7 +3434,7 @@
         "message": "Servos"
     },
     "tabSetup": {
-        "message": "Ajuste"
+        "message": "Puesta en marcha"
     },
     "tabSetupOSD": {
         "message": "Configurar OSD"
@@ -3402,6 +3450,15 @@
     },
     "tabSwitchWaitForOperation": {
         "message": "\u003Cspan class=\"message-negative\">No\u003C/span> puedes hacer esto ahora mismo, espere a que la operación actual finalice..."
+    },
+    "tabTelemetry": {
+        "message": "Telemetría"
+    },
+    "tabTilt": {
+        "message": "Tilt"
+    },
+    "tabTracking": {
+        "message": "Seguimiento"
     },
     "tabTransponder": {
         "message": "Transpondedor de Carrera"
@@ -3449,10 +3506,7 @@
         "message": "EEPROM \u003Cspan class=\"message-positive\">guardada\u003C/span>"
     },
     "transponderHelp1": {
-        "message": "Configura el código de tu transpondedor aquí. Nota: Sólo los códigos válidos serán reconocidos por los sistemas de medición de tiempos de carreras. Códigos válidos de transpondedor pueden obtenerse de \u003Ca href=\"http://seriouslypro.com/transponder-codes\" target=\"_blank\">Seriously Pro\u003C/a>."
-    },
-    "transponderHelp2": {
-        "message": "Para más información visita \u003Ca href=\"http://www.arcitimer.com/\" title=\"aRCiTimer\" target=\"_blank\">la web de aRCiTimer\u003C/a>"
+        "message": "Configura el código de tu transpondedor aquí. Nota: Sólo los códigos válidos serán reconocidos por los sistemas de medición de tiempos de carreras. Códigos válidos de transpondedor pueden obtenerse del proveedor de tu sistema de medición de tiempos."
     },
     "transponderHelp3": {
         "message": "Para más información visita \u003Ca href=\"https://github.com/polyvision/EasyRaceLapTimer\" title=\"aRCiTimer\" target=\"_blank\">la web de EasyRaceLapTimer\u003C/a>"
@@ -3516,6 +3570,9 @@
     },
     "tabSim": {
         "message": "Simulador"
+    },
+    "simulationNotConnected": {
+        "message": "Simulación no iniciada: \u003Cspan class=\"message-negative\">sin conexión serie\u003C/span>. Conecta primero al tracker."
     },
     "simMode": {
         "message": "Modo Simulador"
@@ -3603,6 +3660,15 @@
     },
     "configurationMagCalibrationStartedLogMessage": {
         "message": "Iniciando la calibración del MAG"
+    },
+    "configurationDebugMode": {
+        "message": "Modo debug"
+    },
+    "debugModeEnabled": {
+        "message": "Modo debug activado: la salida de calibración del firmware se mostrará en este log"
+    },
+    "debugModeDisabled": {
+        "message": "Modo debug desactivado"
     },
     "configurationPan": {
         "message": "Servo PAN"
@@ -3714,6 +3780,9 @@
     "settingsDisplay": {
         "message": "Monitor"
     },
+    "settingsOledType": {
+        "message": "Tipo de OLED"
+    },
     "settingsGPS": {
         "message": "GPS Local"
     },
@@ -3792,6 +3861,18 @@
     "settingsEASINGMinAngle": {
         "message": "Angulo Mínimo (1 - 10º)"
     },
+    "settingsTiltCompensation": {
+        "message": "Compensación de tilt"
+    },
+    "settingsTiltMinAngle": {
+        "message": "Angulo Mínimo de Tilt (-90 - 0, 0 = nunca por debajo del horizonte)"
+    },
+    "settingsTiltCompLimit": {
+        "message": "Límite de Compensación de Tilt (0 - 90, 0 = límite desactivado)"
+    },
+    "settingsTiltCompLimitNote": {
+        "message": "Los valores altos del límite se acercan a la degeneración de la fórmula de compensación cerca de un pitch de ±90 grados."
+    },
 	"settingsSOFTSERIAL": {
         "message": "Puertos SoftSerial"
     },
@@ -3833,5 +3914,167 @@
     },
 	"settingsSave": {
         "message": "Guardar"
+    },
+	"configurationShowCalibCharts": {
+        "message": "Gráficas de calibración"
+    },
+	"calibWindowTitle": {
+        "message": "Gráficas de calibración"
+    },
+	"calibWindowExport": {
+        "message": "Exportar informe"
+    },
+	"calibWindowReset": {
+        "message": "Reiniciar"
+    },
+	"calibSectionAcquisition": {
+        "message": "Adquisición"
+    },
+	"calibSectionCorrection": {
+        "message": "Corrección"
+    },
+	"calibSectionSummary": {
+        "message": "Resumen y verificación"
+    },
+	"calibNoData": {
+        "message": "Aún no hay datos de calibración. Activa el modo debug y lanza una calibración de brújula."
+    },
+	"calibChartTrajectory": {
+        "message": "Trayectoria magnética (360°)"
+    },
+	"calibChartDa": {
+        "message": "Gate de ángulo: da por lectura"
+    },
+	"calibChartCumulative": {
+        "message": "Giro acumulado (abs vs neto)"
+    },
+	"calibChartDistance": {
+        "message": "Gate de distancia"
+    },
+	"calibChartCentered": {
+        "message": "Muestras centradas + elipse + círculo"
+    },
+	"calibChartCorrected": {
+        "message": "Muestras corregidas en el círculo"
+    },
+	"calibChartRadial": {
+        "message": "Dispersión radial antes/después"
+    },
+	"calibChartSoftIron": {
+        "message": "Acción de la matriz softIron"
+    },
+	"calibReadingN": {
+        "message": "Nº de lectura"
+    },
+	"calibAcceptedSample": {
+        "message": "Muestra aceptada"
+    },
+	"calibSample": {
+        "message": "Muestra"
+    },
+	"calibReadings": {
+        "message": "Lecturas"
+    },
+	"calibAccepted": {
+        "message": "Muestras aceptadas"
+    },
+	"calibAbsRotation": {
+        "message": "Giro absoluto"
+    },
+	"calibNetRotation": {
+        "message": "Giro neto"
+    },
+	"calibHardIron": {
+        "message": "Hard iron (magZero)"
+    },
+	"calibCircleRadius": {
+        "message": "Radio del círculo"
+    },
+	"calibGuard": {
+        "message": "Guarda (sd2<sd1)"
+    },
+	"calibGuardKeeps": {
+        "message": "mantiene matriz"
+    },
+	"calibGuardResets": {
+        "message": "resetearía a identidad"
+    },
+	"calibReportTitle": {
+        "message": "Informe de calibración magnética"
+    },
+	"calibReportDate": {
+        "message": "Fecha"
+    },
+	"calibReportBoard": {
+        "message": "Placa"
+    },
+	"calibReportFirmware": {
+        "message": "Firmware"
+    },
+	"calibReportSummary": {
+        "message": "Resumen"
+    },
+	"calibReportQuantity": {
+        "message": "Cantidad"
+    },
+	"calibReportValue": {
+        "message": "Valor"
+    },
+	"calibReportMaxError": {
+        "message": "Error máx"
+    },
+	"calibReportVerification": {
+        "message": "Verificación numérica"
+    },
+	"calibReportLog": {
+        "message": "Log de depuración"
+    },
+	"calibReportExported": {
+        "message": "Informe de calibración guardado en $1"
+    },
+	"calibReportExportFailed": {
+        "message": "Error al guardar el informe de calibración: $1"
+    },
+	"calibFigAcquisition": {
+        "message": "Adquisición"
+    },
+	"calibFigAcquisitionGate": {
+        "message": "Gate de aceptación"
+    },
+	"calibFigCumulative": {
+        "message": "Giro acumulado"
+    },
+	"calibFigCentered": {
+        "message": "Muestras centradas, elipse y círculo objetivo"
+    },
+	"calibFigCorrected": {
+        "message": "Muestras corregidas"
+    },
+	"calibFigRadial": {
+        "message": "Dispersión radial antes/después"
+    },
+	"calibWindowLoad": {
+        "message": "Cargar log"
+    },
+	"calibLogLoaded": {
+        "message": "Log de calibración cargado: $1 líneas"
+    },
+	"calibLogNoData": {
+        "message": "Ese archivo no contiene datos de calibración"
+    },
+	"calibLogLoadFailed": {
+        "message": "Error al cargar el log de calibración: $1"
+    },
+	"calibThMin": {
+        "message": "mín"
+    },
+	"calibThGlitch": {
+        "message": "glitch"
+    },
+	"calibThSuccess": {
+        "message": "éxito"
+    },
+	"calibThGate": {
+        "message": "puerta"
     }
 }

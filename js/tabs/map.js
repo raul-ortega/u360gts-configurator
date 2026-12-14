@@ -1,6 +1,93 @@
-// create a layer with the OSM source
+// Tile providers.
+//
+// The tile URL is kept configurable (OSM tile usage policy, section 3:
+// "Avoid hard-coding the tile URL; allow switching without needing a software
+// update") so the basemap can be changed without shipping a new release.
+//
+// The default is no longer tile.openstreetmap.org, which blocks traffic from
+// apps that do not follow its tile usage policy (see issue #26). CARTO builds
+// its tiles from OSM data, is CDN-backed and does not require an API key for
+// light, non-commercial use.
+//
+// Note: the bundled OpenLayers (5.3.0) only substitutes the {z}/{x}/{y}/{-y}
+// placeholders, so single-host URLs are used (no {a-c} subdomain templates).
+var MAP_PROVIDERS = {
+    carto: {
+        name: 'CARTO Voyager',
+        url: 'https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png',
+        attributions: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+        maxZoom: 20
+    },
+    cartoLight: {
+        name: 'CARTO Light',
+        url: 'https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',
+        attributions: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+        maxZoom: 20
+    },
+    cartoDark: {
+        name: 'CARTO Dark',
+        url: 'https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png',
+        attributions: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+        maxZoom: 20
+    },
+    osmorg: {
+        name: 'OpenStreetMap',
+        url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+        attributions: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        maxZoom: 19
+    },
+    osmfr: {
+        name: 'OSM France',
+        url: 'https://a.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png',
+        attributions: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, tiles <a href="https://www.openstreetmap.fr/">OSM France</a>',
+        maxZoom: 20
+    },
+    osmde: {
+        name: 'OpenStreetMap.de',
+        url: 'https://tile.openstreetmap.de/{z}/{x}/{y}.png',
+        attributions: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, tiles <a href="https://www.openstreetmap.de/">openstreetmap.de</a>',
+        maxZoom: 18
+    },
+    opentopomap: {
+        name: 'OpenTopoMap',
+        url: 'https://a.tile.opentopomap.org/{z}/{x}/{y}.png',
+        attributions: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, SRTM | style <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)',
+        maxZoom: 17
+    },
+    cyclosm: {
+        name: 'CyclOSM',
+        url: 'https://a.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png',
+        attributions: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, style <a href="https://www.cyclosm.org">CyclOSM</a> (CC-BY-SA)',
+        maxZoom: 19
+    }
+};
+
+var DEFAULT_MAP_PROVIDER = 'carto';
+
+var mapProviderKey = DEFAULT_MAP_PROVIDER;
+try {
+    var storedMapProvider = window.localStorage.getItem('mapProvider');
+    if (storedMapProvider && MAP_PROVIDERS[storedMapProvider]) {
+        mapProviderKey = storedMapProvider;
+    }
+} catch (e) {
+    // localStorage may be unavailable in some webview configurations
+}
+
+var mapProvider = MAP_PROVIDERS[mapProviderKey];
+
+// create a tile source for the given provider
+function createTileSource(provider) {
+    return new ol.source.XYZ({
+        url: provider.url,
+        attributions: provider.attributions,
+        maxZoom: provider.maxZoom
+    });
+}
+
+// create a layer with the selected tile provider
 var layer = new ol.layer.Tile({
-    source: new ol.source.OSM()
+    source: createTileSource(mapProvider)
 });
 
 // center on london, transforming to map projection
@@ -44,8 +131,38 @@ var vectorLayer = new ol.layer.Vector({
 var map = new ol.Map({
     target: 'map',
     layers: [layer, vectorLayer],
-    view: view
+    view: view,
+    controls: ol.control.defaults({
+        attributionOptions: {
+            collapsible: false
+        }
+    })
 });
+
+// populate the basemap selector and switch the tile source on change
+var providerSelect = document.getElementById('map-provider-select');
+if (providerSelect) {
+    Object.keys(MAP_PROVIDERS).forEach(function (key) {
+        var option = document.createElement('option');
+        option.value = key;
+        option.textContent = MAP_PROVIDERS[key].name;
+        providerSelect.appendChild(option);
+    });
+    providerSelect.value = mapProviderKey;
+    providerSelect.addEventListener('change', function () {
+        var key = providerSelect.value;
+        if (!MAP_PROVIDERS[key]) {
+            return;
+        }
+        mapProviderKey = key;
+        try {
+            window.localStorage.setItem('mapProvider', key);
+        } catch (e) {
+            // ignore: the choice just won't persist
+        }
+        layer.setSource(createTileSource(MAP_PROVIDERS[key]));
+    });
+}
 
 
 window.addEventListener('message', function (e) {

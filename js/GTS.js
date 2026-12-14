@@ -66,12 +66,19 @@ var GTS = {
                 showOnConsole = false;
             }
 
-            // Acciones al recibir estando en la pestaña Configuration o Settings
-            if (GUI.active_tab === 'configuration' || GUI.active_tab === 'settings') {
+            // Acciones al recibir estando en una pestaña de configuración
+            // (setup/tracking/gps_home/telemetry/advanced)
+            if (TABS.configuration.isConfigTab(GUI.active_tab)) {
 
                 switch (TABS.configuration.lastCommand) {
 
                     case "set":
+                        // keep the dump lines cached for tab-switch replay
+                        // (capped: while lastCommand stays "set" the periodic
+                        // status blocks also arrive — replay-harmless, but they
+                        // would grow the cache without bound in long sessions)
+                        if (TABS.configuration.dataCache && TABS.configuration.dataCache.length < 500)
+                            TABS.configuration.dataCache.push(line);
                         TABS.configuration.loadData(line);
                         break;
 
@@ -84,6 +91,10 @@ var GTS = {
                             TABS.configuration.setCheckBox("mag_calibrated-checkbox", true);
                             GUI.log(i18n.getMessage("configurationCalibrationFinishedMessage"));
                             GUI.calibrate_lock = false;
+                            // Re-sync the GUI with the firmware configuration
+                            // (issue #27): any value changed during calibration
+                            // is reflected without reconnecting.
+                            TABS.configuration.getData();
                         }
                         break;
 					case "tilt":
@@ -92,6 +103,13 @@ var GTS = {
 							TABS.configuration.lastCommandDone = true;
 					break;
                 }
+            }
+
+            // ------- DEBUG: forward the firmware debug output to the log ------- //
+            // (printf stream of the compass/pan calibration code etc.; only when
+            // debug mode is enabled, filtering out the CLI's own noise)
+            if (GUI.debugModeEnabled) {
+                TABS.configuration.captureDebugLine(line);
             }
 
             // ------- --------------------- ----------- //
@@ -112,6 +130,18 @@ var GTS = {
     },
     send: function (line, callback, showOnConsole) {
 
+        // remember the lines we send so the CLI echo of our own commands
+        // can be filtered out of the debug capture (the firmware echoes
+        // every received character back)
+        line.split('\n').forEach(function (sentLine) {
+            sentLine = sentLine.replace(/^\s+|\s+$/g, '');
+            if (!sentLine)
+                return;
+            TABS.configuration.pendingEchoes.push(sentLine);
+        });
+        if (TABS.configuration.pendingEchoes.length > 100)
+            TABS.configuration.pendingEchoes.splice(0, TABS.configuration.pendingEchoes.length - 100);
+
         var bufferOut = new ArrayBuffer(line.length);
         var bufView = new Uint8Array(bufferOut);
 
@@ -129,6 +159,9 @@ var GTS = {
     set: function (param, value) {
 
         var command = 'set ' + param + ' = ' + value + '\n';
+
+        // the firmware config changed: the cached dump is stale
+        TABS.configuration.dataCache = null;
 
         console.log(command);
         this.send(command);
@@ -149,11 +182,17 @@ var GTS = {
             command = 'feature -' + param + '\n';
         }
 
+        // the firmware config changed: the cached dump is stale
+        TABS.configuration.dataCache = null;
+
         console.log(command);
         this.send(command);
 
     },
     setSerial: function (portNumber, portFunction, portBaudrate) {
+
+        // the firmware config changed: the cached dump is stale
+        TABS.configuration.dataCache = null;
 
         this.send("serial " + portNumber + " " + portFunction + " 115200 57600 " + portBaudrate + " 115200\n");
 

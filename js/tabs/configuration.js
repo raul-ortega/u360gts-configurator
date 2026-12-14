@@ -5,6 +5,77 @@ TABS.configuration = {
 TABS.configuration = {
     lastCommandDone: true
 };
+// commands sent through GTS.send(), pending their CLI echo, so the debug
+// capture can tell them apart from real firmware output
+TABS.configuration.pendingEchoes = [];
+
+// --- shared bootstrap for the thematic config tabs -------------------------
+// setup, tracking, gps_home, telemetry and advanced all reuse this
+// core: common DOM wiring (save button), data load (replay of the cached
+// dump when switching tabs, fresh request otherwise) and cleanup. The old
+// configuration/settings tabs are gone; this object remains the shared
+// core (getData/loadData/switcheryChange/calibration helpers) plus the
+// dormant legacy initialize().
+TABS.configuration.configTabs = ['setup', 'tracking', 'gps_home', 'telemetry', 'advanced'];
+
+TABS.configuration.isConfigTab = function (name) {
+    return TABS.configuration.configTabs.indexOf(name) >= 0;
+};
+
+// lines of the last "set/feature/serial/status" dump, kept so tab switches
+// do not re-query the firmware. Invalidated on every config change
+// (GTS.set/feature/setSerial), on CLI entry and on disconnect, so a stale
+// dump is never replayed over values changed elsewhere. Capped at 500 lines
+// (the periodic status blocks also arrive while lastCommand stays "set").
+TABS.configuration.dataCache = null;
+
+TABS.configuration.tabInit = function (tabName, htmlFile, wiring, onReady, callback) {
+    GUI.active_tab = tabName;
+
+    $('#content').load("./tabs/" + htmlFile, function () {
+        // translate to user-selected language
+        i18n.localizePage();
+
+        // SAVE
+        $("#configurationButtonSave").click(function () {
+            GTS.save();
+            GUI.setLastBaud();
+            GUI.reboot();
+        });
+
+        // tab-specific DOM wiring (the elements already exist here)
+        if (wiring)
+            wiring();
+
+        GUI.content_ready(function () {
+            // switcheries exist here: replay the cached dump, or ask for a
+            // fresh one (a fresh request also rebuilds the cache as the
+            // lines arrive in GTS.read)
+            if (TABS.configuration.dataCache) {
+                TABS.configuration.lastCommand = "set";
+                for (var i = 0; i < TABS.configuration.dataCache.length; i++) {
+                    TABS.configuration.loadData(TABS.configuration.dataCache[i]);
+                }
+            } else {
+                TABS.configuration.getData();
+            }
+
+            if (onReady)
+                onReady();
+
+            if (callback)
+                callback();
+        });
+    });
+};
+
+TABS.configuration.tabCleanup = function (callback) {
+    GUI.softserial_count = 0;
+
+    if (callback)
+        callback();
+};
+
 TABS.configuration.initialize = function (callback) {
     var self = this;
     if (GUI.active_tab != 'configuration') {
@@ -62,10 +133,20 @@ TABS.configuration.initialize = function (callback) {
             self.calibratePan();
         });
 
-        // Agrega un manejador de eventos para el cambio en el dropdown
-        $('div#client-override-option #client-override-select').on('change', function() {
-            // Actualiza self.localIp con el valor seleccionado por el usuario
-            TABS.serial.localIp = $(this).val();
+        // --- debug mode: show the firmware calibration debug output in the log ---
+        chrome.storage.local.get('debugMode', function (result) {
+            GUI.debugModeEnabled = (result.debugMode === true);
+            $('#debugModeToggle').prop('checked', GUI.debugModeEnabled);
+            if (GUI.switcheries['debugModeToggle'])
+                // resync the widget to the stored state — setPosition() with
+                // a truthy argument would toggle it back off
+                GUI.switcheries['debugModeToggle'].setPosition(false);
+        });
+
+        $('#debugModeToggle').change(function () {
+            GUI.debugModeEnabled = $(this).prop('checked');
+            chrome.storage.local.set({'debugMode': GUI.debugModeEnabled});
+            GUI.log(i18n.getMessage(GUI.debugModeEnabled ? 'debugModeEnabled' : 'debugModeDisabled'));
         });
         
         GUI.content_ready(callback);
@@ -122,7 +203,14 @@ TABS.configuration.loadData = function (data) {
             paramValue = paramValue.replace(/[\s\n\r]/g, '');
             paramValue = (paramValue === "ON" || paramValue === "1") ? true : false;
             $("#" + paramId).val(paramValue);
-            GUI.switcheries[paramId].setPosition(paramValue);
+            // switchery's setPosition() toggles the switch when called with a
+            // truthy argument (it models a user click), so set the checkbox
+            // state first and resync the widget without toggling — otherwise
+            // every dump flips the switch instead of reflecting the firmware
+            // value (the post-calibration re-dump unchecked both calibration
+            // switches that were already on)
+            $("#" + paramId).prop("checked", paramValue);
+            GUI.switcheries[paramId].setPosition(false);
         }
 
     });
@@ -135,11 +223,15 @@ TABS.configuration.loadData = function (data) {
             var param = paramId.slice(0, paramId.indexOf("-feature"));
             var paramValue = (data.contains(param)) ? true : false;
             $("#" + paramId).val(paramValue);
-            GUI.switcheries[paramId].setPosition(paramValue);
+            // same toggle trap as above: set the state, resync without toggling
+            $("#" + paramId).prop("checked", paramValue);
+            GUI.switcheries[paramId].setPosition(false);
         });
     }
 
-    if (data.startsWith('serial') && GUI.active_tab == "settings") {
+    // The ports table only lives in the telemetry tab now: parse the
+    // "serial N ..." dump lines there (also during cache replay)
+    if (data.startsWith('serial') && GUI.active_tab == "telemetry") {
 
         // Parseamos linea Serial
         var portNumber = data.split(' ')[1];
@@ -216,6 +308,8 @@ TABS.configuration.loadData = function (data) {
 
 TABS.configuration.getData = function () {
     TABS.configuration.lastCommand = "set";
+    // start a fresh dump cache; the lines are collected in GTS.read
+    TABS.configuration.dataCache = [];
     GTS.send("set\nfeature\nserial\nstatus\n");
 };
 
@@ -280,6 +374,14 @@ TABS.configuration.calibratePan = function () {
 TABS.configuration.calibrateMag = function () {
     TABS.configuration.setCheckBox("mag_calibrated-checkbox", false);
     TABS.configuration.lastCommand = "calibrate mag";
+    // start a fresh charts model for this calibration run; with debug
+    // mode on, show the charts window automatically so the run can be
+    // watched live without any other click
+    if (typeof CalibCharts !== 'undefined') {
+        CalibCharts.reset();
+        if (GUI.debugModeEnabled)
+            CalibCharts.open();
+    }
     GTS.send('calibrate mag\n');
     GUI.log(i18n.getMessage("configurationMagCalibrationStartedLogMessage"));
     GUI.interval_add("calibratemag_interval", function () {
@@ -287,6 +389,8 @@ TABS.configuration.calibrateMag = function () {
         GUI.interval_remove("calibratemag_interval");
         GUI.log(i18n.getMessage("configurationCalibrationFinishedLogMessage"));
         GUI.calibrate_lock = false;
+        // Re-sync the GUI with the firmware configuration (issue #27)
+        TABS.configuration.getData();
     }, 12000);
 };
 
@@ -318,6 +422,11 @@ TABS.configuration.parseCalibratePan = function (line) {
     } else if (line.contains("has finished")) {
         GUI.log(i18n.getMessage("configurationCalibrationFinishedLogMessage"));
         GUI.calibrate_lock = false;
+        // Re-read the whole configuration so the GUI reflects any value the
+        // firmware changed during calibration (e.g. the inverted servo state)
+        // without needing a reconnect (issue #27). getData() also restores
+        // lastCommand to "set", re-enabling the config-line parser.
+        TABS.configuration.getData();
     }
 }
 
@@ -328,3 +437,71 @@ TABS.configuration.moveServo = function(servo,angle){
 		GTS.send(servo + ' ' + angle + '\n');
 	}		
 }
+
+/*
+ * Show the firmware debug output (the printf stream used by the compass
+ * and pan calibration code) in the GUI log.
+ *
+ * Called from GTS.read() for every received line while debug mode is
+ * enabled. The CLI leaves some noise on the line that must not be shown:
+ * the dangling prompt (cliPrompt() prints "\r\n# " with no trailing
+ * newline, so it prefixes the first line received after each command),
+ * the echo of the commands sent by the configurator, and the config
+ * dump/status lines the GUI already consumes through its own handlers.
+ */
+TABS.configuration.captureDebugLine = function (line) {
+
+    var text = line.replace(/[\r\n]+$/g, '');
+    var trimmed = text.replace(/^\s+|\s+$/g, '');
+
+    // strip the dangling CLI prompt fragment ("# "), if any
+    if (trimmed.charAt(0) === '#')
+        trimmed = trimmed.substring(1).replace(/^\s+/, '');
+
+    if (!trimmed)
+        return;
+
+    // echo of a command sent by the configurator itself
+    var echoIndex = TABS.configuration.pendingEchoes.indexOf(trimmed);
+    if (echoIndex !== -1) {
+        TABS.configuration.pendingEchoes.splice(echoIndex, 1);
+        return;
+    }
+
+    // CLI banner
+    if (trimmed.contains('Entering CLI Mode'))
+        return;
+
+    // known CLI dump headers (with the "#" prefix already stripped)
+    if (trimmed === 'dump configuration' || trimmed === 'version' || trimmed === 'serial' || trimmed === 'dump finished' || trimmed === 'status')
+        return;
+
+    // configuration dump lines ("param = value"), already reflected in the GUI fields
+    if (/^[A-Za-z_][A-Za-z0-9_]* = /.test(trimmed))
+        return;
+
+    // feature dump line ("Enabled: ...")
+    if (trimmed.contains('Enabled: '))
+        return;
+
+    // serial port dump lines ("serial 0 1 115200 ...")
+    if (/^serial \d/.test(trimmed))
+        return;
+
+    // status lines
+    if (trimmed.contains('System Uptime') || trimmed.contains('CPU Clock') || trimmed.contains('Cycle Time'))
+        return;
+
+    // firmware version banner
+    if (trimmed.contains('u360gts') || trimmed.contains('amv-open360tracker'))
+        return;
+
+    // everything else is real firmware output (calibration progress,
+    // results, servo moves, errors...): feed it to the calibration charts
+    // model (which only keeps the calibration lines) and show it, escaped
+    // for the log HTML
+    if (typeof CalibCharts !== 'undefined')
+        CalibCharts.feedLine(trimmed);
+
+    GUI.log(trimmed.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'));
+};

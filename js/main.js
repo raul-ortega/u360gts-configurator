@@ -60,6 +60,141 @@ s.send(Buffer.from('RRR'), 9876, '192.168.1.1');
         }
     });
 
+    // preload the persisted debug mode so the firmware debug capture works
+    // even before the Advanced tab (where the toggle lives) is opened
+    chrome.storage.local.get('debugMode', function (result) {
+        GUI.debugModeEnabled = (result.debugMode === true);
+    });
+
+    // --- floating log window (modal; opened from the log switch bar) ---
+    // element that had the focus before the window was opened, so it can be
+    // handed back to the configurator when the window closes
+    var logWindowPreviousFocus = null;
+
+    function openLogWindow() {
+        // sync a fresh copy of the docked log into the window
+        $('#log-window div.wrapper').html($('#log div.wrapper').html());
+        $('#log-window-backdrop').show();
+        $('#log-window').show();
+        // center it the first time it is opened
+        if (!$('#log-window').data('positioned')) {
+            $('#log-window').css({
+                left: Math.max(10, (window.innerWidth - $('#log-window').outerWidth()) / 2),
+                top: Math.max(10, (window.innerHeight - $('#log-window').outerHeight()) / 2)
+            });
+            $('#log-window').data('positioned', true);
+        }
+        var wrapper = $('#log-window div.wrapper');
+        wrapper.prop('scrollTop', wrapper.prop('scrollHeight'));
+        // modal behaviour: remember where the focus was and move it into the
+        // window (the backdrop blocks the mouse, this takes the keyboard)
+        var active = document.activeElement;
+        if (active && active !== document.body &&
+                !$.contains(document.getElementById('log-window'), active))
+            logWindowPreviousFocus = active;
+        document.getElementById('log-window').focus();
+    }
+
+    function closeLogWindow() {
+        $('#log-window').hide();
+        $('#log-window-backdrop').hide();
+        // give the focus back to the configurator
+        if (logWindowPreviousFocus && document.contains(logWindowPreviousFocus))
+            logWindowPreviousFocus.focus();
+        else
+            document.body.focus();
+        logWindowPreviousFocus = null;
+    }
+
+    $('#showlogwindow').click(function () {
+        openLogWindow();
+        return false;
+    });
+
+    $('#log-window-close').click(function () {
+        closeLogWindow();
+        return false;
+    });
+
+    $(document).on('keyup', function (e) {
+        if (e.keyCode == 27 && $('#log-window').is(':visible'))
+            closeLogWindow();
+    });
+
+    // keep the Tab navigation inside the modal window while it is open
+    $(document).on('keydown', '#log-window', function (e) {
+        if (e.keyCode != 9)
+            return;
+        var focusables = $('#log-window').find('a[href], [tabindex="0"]').get();
+        if (!focusables.length)
+            return;
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        var active = document.activeElement;
+        if (e.shiftKey && active === first) {
+            last.focus();
+            e.preventDefault();
+        } else if (!e.shiftKey && active === last) {
+            first.focus();
+            e.preventDefault();
+        }
+    });
+
+    $('#log-window-export').click(function () {
+        // export the docked (canonical) log as plain text, one entry per line
+        var lines = [];
+        $('#log div.wrapper p').each(function () {
+            lines.push($(this).text());
+        });
+
+        var filename = generateFilename('log', 'txt');
+
+        // ask where to save: native dialog where available (zenity on Linux,
+        // chooseEntry on the other platforms), ~/Downloads as the last resort
+        fileDialogSave({
+            suggestedName: filename,
+            accepts: [{
+                extensions: ['txt'],
+            }],
+            content: lines.join('\n') + '\n',
+            onSaved: function (path) {
+                GUI.log(i18n.getMessage('logWindowExported', [path]));
+            },
+            onError: function (message) {
+                GUI.log(i18n.getMessage('logWindowExportFailed', [message]));
+            }
+        });
+
+        return false;
+    });
+
+    // drag the floating window by its title bar (buttons excluded)
+    (function () {
+        var dragging = false;
+        var offsetX = 0;
+        var offsetY = 0;
+        var win = $('#log-window');
+
+        $('#log-window-titlebar').on('mousedown', function (e) {
+            if ($(e.target).closest('a').length)
+                return;
+            dragging = true;
+            offsetX = e.pageX - win.offset().left;
+            offsetY = e.pageY - win.offset().top;
+            e.preventDefault();
+        });
+
+        $(document).on('mousemove', function (e) {
+            if (!dragging)
+                return;
+            win.offset({left: e.pageX - offsetX, top: e.pageY - offsetY});
+        });
+
+        $(document).on('mouseup', function () {
+            dragging = false;
+        });
+    })();
+
     // log webgl capability
     // it would seem the webgl "enabling" through advanced settings will be ignored in the future
     // and webgl will be supported if gpu supports it by default (canary 40.0.2175.0), keep an eye on this one
@@ -128,11 +263,20 @@ s.send(Buffer.from('RRR'), 9876, '192.168.1.1');
                     case 'help':
                         TABS.help.initialize(content_ready);
                         break;
-                    case 'configuration':
-                        TABS.configuration.initialize(content_ready);
+                    case 'setup':
+                        TABS.setup.initialize(content_ready);
                         break;
-                    case 'settings':
-                        TABS.settings.initialize(content_ready);
+                    case 'tracking':
+                        TABS.tracking.initialize(content_ready);
+                        break;
+                    case 'gps_home':
+                        TABS.gps_home.initialize(content_ready);
+                        break;
+                    case 'telemetry':
+                        TABS.telemetry.initialize(content_ready);
+                        break;
+                    case 'advanced':
+                        TABS.advanced.initialize(content_ready);
                         break;
                     case 'cli':
                         TABS.cli.initialize(content_ready);
@@ -394,7 +538,8 @@ function notifyOutdatedVersion(releaseData) {
             $('.dialogConfiguratorUpdate-websitebtn').click(function () {
                 dialog.close();
 
-                window.open(versions[0].html_url, '_blank');
+                if (!openUrlInBrowser(versions[0].html_url))
+                    window.open(versions[0].html_url, '_blank');
             });
 
             dialog.showModal();
@@ -455,6 +600,9 @@ function generateFilename(prefix, suffix) {
     if (CONFIG) {
         if (CONFIG.targetName) {
             filename = CONFIG.targetName + '_' + filename;
+        }
+        if (CONFIG.firmwareVersion) {
+            filename = CONFIG.firmwareVersion + '_' + filename;
         }
         if (CONFIG.firmwareName) {
             filename = CONFIG.firmwareName + '_' + filename;
@@ -527,7 +675,26 @@ function getManifestVersion(manifest) {
     return version;
 }
 
+// Open a URL in the system's default browser. Returns false when no nw
+// shell is available (legacy chrome app runtime), so the caller can fall
+// back to whatever the runtime does by default.
+function openUrlInBrowser(url) {
+    try {
+        require('nw.gui').Shell.openExternal(url);
+        return true;
+    } catch (ex) {
+        return false;
+    }
+}
+
 function openNewWindowsInExternalBrowser() {
+    // Intercept clicks on external links first -- this works regardless of
+    // the window context (see the comment in the catch below)
+    $(document).on('click', 'a[href^="http"]', function (e) {
+        if (openUrlInBrowser(this.href))
+            e.preventDefault();
+    });
+
     try {
         var gui = require('nw.gui');
 
@@ -540,7 +707,15 @@ function openNewWindowsInExternalBrowser() {
             policy.ignore();
         });
     } catch (ex) {
-        console.log("require does not exist, maybe inside chrome");
+        // In nw.js the visible window is created by eventPage.js via
+        // chrome.app.window.create(), and gui.Window.get() throws "No
+        // current window" there (verified on nw.js 0.80 / Chromium 117),
+        // so this handler never gets registered -- that is why the
+        // target="_blank" links used to open blank in-app windows. The
+        // click interceptor above covers the links either way; the
+        // registration is kept as a best effort for runtimes where the
+        // window object is available.
+        console.log("new-win-policy not available: " + ex.message);
     }
 }
 

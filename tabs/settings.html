@@ -19,6 +19,17 @@
                         </div>
                     </div> 
 
+                    <div class="select">
+
+                        <label for="oled_type-select" style="left:0;" i18n="settingsOledType"></label>
+
+                        <select name="oled_type-select" id="oled_type-select" style="float:right; width: 160px;">
+                            <option value='0' selected='selected'>SSD1306</option>
+                            <option value='1'>SH-1106</option>
+                        </select>
+
+                    </div>
+
                 </div>
             </div> 
 
@@ -258,6 +269,39 @@
 
             <div class="config-section gui_box grey">
                 <div class="gui_box_titlebar">
+                    <div class="spacer_box_title" i18n="settingsTiltCompensation"></div>
+                </div>
+                <div class="spacer_box">
+
+                    <div class="checkbox">
+                        <label for="TILT_COMPENSATION-feature" style="left:0;" i18n="featureEnabled"></label>
+
+                        <div style="left:0;float:right;">
+                            <input type="checkbox" id="TILT_COMPENSATION-feature" name="TILT_COMPENSATION-feature" class="toggle" />
+                        </div>
+                    </div>
+
+                    <div class="number">
+                        <label for="tilt_min_angle-spinner" style="left:0;" i18n="settingsTiltMinAngle"></label>
+                        <input type="number" id="tilt_min_angle-spinner" name="tilt_min_angle-spinner" value="-20" min="-90" max="0" style="float:right;margin-right: 0px;" />
+                    </div>
+
+                    <div class="number">
+                        <label for="tilt_comp_limit-spinner" style="left:0;" i18n="settingsTiltCompLimit"></label>
+                        <input type="number" id="tilt_comp_limit-spinner" name="tilt_comp_limit-spinner" value="30" min="0" max="90" style="float:right;margin-right: 0px;" />
+                    </div>
+
+                    <div class="note">
+                        <div class="note_spacer">
+                            <p i18n="settingsTiltCompLimitNote"></p>
+                        </div>
+                    </div>
+
+                </div>
+            </div> 
+
+            <div class="config-section gui_box grey">
+                <div class="gui_box_titlebar">
                     <div class="spacer_box_title" i18n="settingsSOFTSERIAL"></div>
                 </div>
                 <div class="spacer_box">
@@ -377,7 +421,7 @@
                         <label for="DEBUG-feature" i18n="featureEnabled"></label>
 
                         <div style="left:0;float:right;">
-                            <input type="checkbox" id="DEBUG-feature" name="DEGUB-feature" class="toggle" />
+                            <input type="checkbox" id="DEBUG-feature" name="DEBUG-feature" class="toggle" />
                         </div>
                     </div> 
 

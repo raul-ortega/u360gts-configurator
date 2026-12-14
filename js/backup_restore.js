@@ -175,8 +175,6 @@ function configuration_backup(callback) {
     }
 
     function save() {
-        var chosenFileEntry = null;
-
         var prefix = 'backup';
         var suffix = 'json';
 
@@ -186,148 +184,71 @@ function configuration_backup(callback) {
             extensions: [suffix]
         }];
 
-        // create or load the file
-        chrome.fileSystem.chooseEntry({type: 'saveFile', suggestedName: filename, accepts: accepts}, function (fileEntry) {
-            if (chrome.runtime.lastError) {
-                console.error(chrome.runtime.lastError.message);
-                return;
+        // crunch the config object
+        var serialized_config_object = JSON.stringify(configuration, null, '\t');
+
+        fileDialogSave({
+            suggestedName: filename,
+            accepts: accepts,
+            content: serialized_config_object,
+            onSaved: function () {
+                console.log('Write SUCCESSFUL');
+                if (callback) callback();
             }
-
-            if (!fileEntry) {
-                console.log('No file selected, backup aborted.');
-                return;
-            }
-
-            chosenFileEntry = fileEntry;
-
-            // echo/console log path specified
-            chrome.fileSystem.getDisplayPath(chosenFileEntry, function (path) {
-                console.log('Backup file path: ' + path);
-            });
-
-            // change file entry from read only to read/write
-            chrome.fileSystem.getWritableEntry(chosenFileEntry, function (fileEntryWritable) {
-                // check if file is writable
-                chrome.fileSystem.isWritableEntry(fileEntryWritable, function (isWritable) {
-                    if (isWritable) {
-                        chosenFileEntry = fileEntryWritable;
-
-                        // crunch the config object
-                        var serialized_config_object = JSON.stringify(configuration, null, '\t');
-                        var blob = new Blob([serialized_config_object], {type: 'text/plain'}); // first parameter for Blob needs to be an array
-
-                        chosenFileEntry.createWriter(function (writer) {
-                            writer.onerror = function (e) {
-                                console.error(e);
-                            };
-
-                            var truncated = false;
-                            writer.onwriteend = function () {
-                                if (!truncated) {
-                                    // onwriteend will be fired again when truncation is finished
-                                    truncated = true;
-                                    writer.truncate(blob.size);
-
-                                    return;
-                                }
-
-                                console.log('Write SUCCESSFUL');
-                                if (callback) callback();
-                            };
-
-                            writer.write(blob);
-                        }, function (e) {
-                            console.error(e);
-                        });
-                    } else {
-                        // Something went wrong or file is set to read only and cannot be changed
-                        console.log('File appears to be read only, sorry.');
-                    }
-                });
-            });
         });
     }
 
 }
     
 function configuration_restore(callback) {
-    var chosenFileEntry = null;
-
     var accepts = [{
         extensions: ['json']
     }];
 
     // load up the file
-    chrome.fileSystem.chooseEntry({type: 'openFile', accepts: accepts}, function (fileEntry) {
-        if (chrome.runtime.lastError) {
-            console.error(chrome.runtime.lastError.message);
-            return;
-        }
+    fileDialogOpenText({
+        accepts: accepts,
+        onOpened: function (content) {
+            if (content.length > 1048576) { // 1 MB
+                // dont allow reading files bigger then 1 MB
+                console.log('File limit (1 MB) exceeded, aborting');
+                return;
+            }
 
-        if (!fileEntry) {
-            console.log('No file selected, restore aborted.');
-            return;
-        }
+            console.log('Read SUCCESSFUL');
 
-        chosenFileEntry = fileEntry;
+            try { // check if string provided is a valid JSON
+                var configuration = JSON.parse(content);
+            } catch (e) {
+                // data provided != valid json object
+                console.log('Data provided != valid JSON string, restore aborted.');
 
-        // echo/console log path specified
-        chrome.fileSystem.getDisplayPath(chosenFileEntry, function (path) {
-            console.log('Restore file path: ' + path);
-        });
+                return;
+            }
 
-        // read contents into variable
-        chosenFileEntry.file(function (file) {
-            var reader = new FileReader();
+            // validate
+            if (typeof configuration.generatedBy !== 'undefined' && compareVersions(configuration.generatedBy, CONFIGURATOR.backupFileMinVersionAccepted)) {
 
-            reader.onprogress = function (e) {
-                if (e.total > 1048576) { // 1 MB
-                    // dont allow reading files bigger then 1 MB
-                    console.log('File limit (1 MB) exceeded, aborting');
-                    reader.abort();
+                if (!compareVersions(configuration.generatedBy, "1.14.0") && !migrate(configuration)) {
+                    GUI.log(i18n.getMessage('backupFileUnmigratable'));
+                    return;
                 }
-            };
 
-            reader.onloadend = function (e) {
-                if (e.total != 0 && e.total == e.loaded) {
-                    console.log('Read SUCCESSFUL');
-
-                    try { // check if string provided is a valid JSON
-                        var configuration = JSON.parse(e.target.result);
-                    } catch (e) {
-                        // data provided != valid json object
-                        console.log('Data provided != valid JSON string, restore aborted.');
-
-                        return;
-                    }
-
-
-                    // validate
-                    if (typeof configuration.generatedBy !== 'undefined' && compareVersions(configuration.generatedBy, CONFIGURATOR.backupFileMinVersionAccepted)) {
-                                                
-                        if (!compareVersions(configuration.generatedBy, "1.14.0") && !migrate(configuration)) {
-                            GUI.log(i18n.getMessage('backupFileUnmigratable'));
-                            return;
-                        }
-
-                        if (configuration.FEATURE_CONFIG.features._featureMask) {
-                            var features = new Features(CONFIG);
-                            features.setMask(configuration.FEATURE_CONFIG.features._featureMask);
-                            configuration.FEATURE_CONFIG.features = features;
-                        }
-
-                        configuration_upload(configuration, callback);
-                        
-                    } else {
-                        GUI.log(i18n.getMessage('backupFileIncompatible'));
-                    }
-
-                    
+                if (configuration.FEATURE_CONFIG.features._featureMask) {
+                    var features = new Features(CONFIG);
+                    features.setMask(configuration.FEATURE_CONFIG.features._featureMask);
+                    configuration.FEATURE_CONFIG.features = features;
                 }
-            };
 
-            reader.readAsText(file);
-        });
+                configuration_upload(configuration, callback);
+
+            } else {
+                GUI.log(i18n.getMessage('backupFileIncompatible'));
+            }
+        },
+        onError: function (message) {
+            console.error(message);
+        }
     });
 
     function compareVersions(generated, required) {

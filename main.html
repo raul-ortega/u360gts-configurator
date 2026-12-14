@@ -53,10 +53,12 @@
         <script type="text/javascript" src="./js/pitlab-simulator.js"></script>
         <script type="text/javascript" src="./js/mavlink-simulator.js"></script>
 		<script type="text/javascript" src="./js/smartport-simulator.js"></script>
+        <script type="text/javascript" src="./js/crsf-simulator.js"></script>
         <script type="text/javascript" src="./js/simulator.js"></script>
 		<script type="text/javascript" src="./js/fc.js"></script>
         <script type="text/javascript" src="./js/GTS.js"></script>
         <script type="text/javascript" src="./js/gui.js"></script>
+        <script type="text/javascript" src="./js/calibrationCharts.js"></script>
         <script type="text/javascript" src="./js/huffman.js"></script>
         <script type="text/javascript" src="./js/default_huffman_tree.js"></script>
         <script type="text/javascript" src="./js/serial_backend.js"></script>
@@ -68,12 +70,17 @@
         <script type="text/javascript" src="./js/Beepers.js"></script>
         <script type="text/javascript" src="./js/release_checker.js"></script>
         <script type="text/javascript" src="./js/jenkins_loader.js"></script>
+        <script type="text/javascript" src="./js/fileDialog.js"></script>
         <script type="text/javascript" src="./js/main.js"></script>
 
         <script type="text/javascript" src="./js/tabs/landing.js"></script>
         <script type="text/javascript" src="./js/tabs/help.js"></script>
         <script type="text/javascript" src="./js/tabs/configuration.js"></script>
-        <script type="text/javascript" src="./js/tabs/settings.js"></script>
+        <script type="text/javascript" src="./js/tabs/setup.js"></script>
+        <script type="text/javascript" src="./js/tabs/tracking.js"></script>
+        <script type="text/javascript" src="./js/tabs/gps_home.js"></script>
+        <script type="text/javascript" src="./js/tabs/telemetry.js"></script>
+        <script type="text/javascript" src="./js/tabs/advanced.js"></script>
         <script type="text/javascript" src="./js/tabs/cli.js"></script>
         <script type="text/javascript" src="./js/tabs/sim.js"></script>
 
@@ -185,6 +192,7 @@
             <div id="log">
                 <div class="logswitch">
                     <a href="#" id="showlog" i18n="logActionShow"></a>
+                    <a href="#" id="showlogwindow" i18n="logActionShowWindow"></a>
                 </div>
                 <div id="scrollicon"></div>
                 <div class="wrapper"></div>
@@ -198,8 +206,11 @@
                         <li class="tab_firmware_flasher"><a href="#" i18n="tabFirmwareFlasher" class="tabicon ic_flasher" i18n_title="tabFirmwareFlasher"></a></li>
                     </ul>
                     <ul class="mode-connected">
-                        <li class="tab_configuration"><a href="#" i18n="tabConfiguration" class="tabicon ic_config" i18n_title="tabConfiguration"></a></li>
-                        <li class="tab_settings"><a href="#" i18n="tabSettings" class="tabicon ic_advanced" i18n_title="tabSettings"></a></li>
+                        <li class="tab_setup"><a href="#" i18n="tabSetup" class="tabicon ic_setup" i18n_title="tabSetup"></a></li>
+                        <li class="tab_tracking"><a href="#" i18n="tabTracking" class="tabicon ic_modes" i18n_title="tabTracking"></a></li>
+                        <li class="tab_gps_home"><a href="#" i18n="tabGpsHome" class="tabicon ic_gps" i18n_title="tabGpsHome"></a></li>
+                        <li class="tab_telemetry"><a href="#" i18n="tabTelemetry" class="tabicon ic_ports" i18n_title="tabTelemetry"></a></li>
+                        <li class="tab_advanced"><a href="#" i18n="tabAdvanced" class="tabicon ic_advanced" i18n_title="tabAdvanced"></a></li>
                     </ul>
                     <ul class="mode-connected mode-connected-cli">
                         <li class="tab_cli"><a href="#" i18n="tabCLI" class="tabicon ic_cli" i18n_title="tabCLI"></a></li>
@@ -257,5 +268,62 @@
             </div>
         </dialog>
 
+        <dialog id="filePathDialog">
+            <h3 i18n="filePathDialogTitle"></h3>
+            <div class="content">
+                <p i18n="filePathDialogHint" style="margin-top: 10px"></p>
+                <input type="text" id="filePathDialog-input" style="width: 95%">
+                <p id="filePathDialog-error" style="color: #cc0000; display: none"></p>
+            </div>
+            <div class="buttons">
+                <a href="#" id="filePathDialog-openbtn" class="regular-button" i18n="filePathDialogOpen"></a>
+                <a href="#" id="filePathDialog-cancelbtn" class="regular-button" i18n="close"></a>
+            </div>
+        </dialog>
+
+        <div id="log-window-backdrop"></div>
+
+        <div id="log-window" tabindex="-1">
+            <div id="log-window-titlebar">
+                <span id="log-window-title" i18n="logWindowTitle"></span>
+                <div id="log-window-buttons">
+                    <a href="#" id="log-window-export" class="regular-button" i18n="logWindowExport"></a>
+                    <a href="#" id="log-window-close" class="regular-button" i18n="close"></a>
+                </div>
+            </div>
+            <div class="wrapper" tabindex="0"></div>
+        </div>
+
+        <div id="calib-window-backdrop"></div>
+
+        <div id="calib-window" tabindex="-1">
+            <div id="calib-window-titlebar">
+                <span id="calib-window-title" i18n="calibWindowTitle"></span>
+                <div id="calib-window-buttons">
+                    <a href="#" id="calib-window-load" class="regular-button" i18n="calibWindowLoad"></a>
+                    <a href="#" id="calib-window-export" class="regular-button" i18n="calibWindowExport"></a>
+                    <a href="#" id="calib-window-reset" class="regular-button" i18n="calibWindowReset"></a>
+                    <a href="#" id="calib-window-close" class="regular-button" i18n="close"></a>
+                </div>
+            </div>
+            <div id="calib-window-content" tabindex="0">
+                <div class="calib-section-title" i18n="calibSectionAcquisition"></div>
+                <div class="calib-grid">
+                    <div class="calib-chart" id="calib-chart-trajectory"></div>
+                    <div class="calib-chart" id="calib-chart-da"></div>
+                    <div class="calib-chart" id="calib-chart-cumulative"></div>
+                    <div class="calib-chart" id="calib-chart-distance"></div>
+                </div>
+                <div class="calib-section-title" i18n="calibSectionCorrection"></div>
+                <div class="calib-grid">
+                    <div class="calib-chart" id="calib-chart-centered"></div>
+                    <div class="calib-chart" id="calib-chart-corrected"></div>
+                    <div class="calib-chart" id="calib-chart-radial"></div>
+                    <div class="calib-chart" id="calib-chart-softiron"></div>
+                </div>
+                <div class="calib-section-title" i18n="calibSectionSummary"></div>
+                <div id="calib-summary"></div>
+            </div>
+        </div>
     </body>
 </html>
