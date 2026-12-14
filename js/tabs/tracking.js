@@ -1,6 +1,6 @@
 'use strict';
 
-// Tracking tab: tracking distances/filters, PID gains, NOPID, easing and EPS.
+// Tracking tab: tracking distances/filters, PID gains, NOPID and EPS.
 // All fields are generic (TABS.configuration.loadData binds spinners/selects/
 // checkboxes/feature toggles); only the NOPID min-delta clamp is tab-specific.
 TABS.tracking = {
