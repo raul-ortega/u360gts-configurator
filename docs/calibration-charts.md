@@ -113,6 +113,19 @@ contains:
 
 ## 6. Is my calibration good?
 
+**Quick check — the OLED numbers.** For general use you do not need the
+charts: after a successful calibration the OLED shows `SD=raw,corrected`,
+the radial scatter of the samples (in thousandths) before and after the
+soft-iron correction, plus the radius/aspect/rotation and the correction
+matrix. Rule of thumb (contributed by @AlexC176 in u360gts#166): on clean
+sensor input a good run shows the second (corrected) number clearly below
+the first — e.g. `SD=32,16` — meaning the correction turned the rotated
+ellipse (distortion) into a near-circle, and the matrix is not all (1,0)
+(there was distortion to fix). If the corrected number does not drop, the
+firmware guard resets the matrix to the identity anyway (`corrected >= raw`):
+the run did not help, redo it. The charts below are the deep dive for
+diagnosing *why*.
+
 Check in this order:
 
 1. **Guard** — *keeps matrix* means the correction was applied and helped.
