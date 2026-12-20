@@ -91,7 +91,7 @@ function build_smartport_msg_latlon_pack(index,lat,lon){
 	if(index == 1) {
         tmpui = Math.abs(lon * 10000000);  // now we have unsigned value and one bit to spare
         tmpui = (tmpui + tmpui / 2) / 25 | 0x80000000;  // 6/100 = 1.5/25, division by power of 2 is fast
-			if (lon) tmpui |= 0x40000000;
+			if (lon < 0) tmpui |= 0x40000000;  // bit30 = west (negative) hemisphere, same condition as latitude below
     } else {
         tmpui = Math.abs(lat * 10000000);  // now we have unsigned value and one bit to spare
         tmpui = (tmpui + tmpui / 2) / 25;  // 6/100 = 1.5/25, division by power of 2 is fast
