@@ -28,23 +28,6 @@ function build_smartport_package(header, id, value) {
 	msgBuffer = packToBuffer(numberToBuffer(id,2), msgBuffer);
 	msgBuffer = packToBuffer(numberToBuffer(value,4), msgBuffer);
 
-	console.log(msgBuffer);
-	var bytes = new Uint8Array(msgBuffer.length+4);
-	
-	bytes[0] = START_STOP;
-	bytes[1] = 0;
-	j = 2;
-
-	//msgBuffer[3] = 0;
-	//msgBuffer[4] = 2;
-	//msgBuffer[5] = 0;
-	//msgBuffer[6] = 0;
-	
-	for (var i = 0; i < msgBuffer.length; ++i) {
-		bytes[j] = msgBuffer[i];
-		j = j + 1
-	}
-	
 	var crc = 0;
 	for(var i = 0; i < msgBuffer.length; i++)
 	{
@@ -56,12 +39,25 @@ function build_smartport_package(header, id, value) {
 	}
 	/*if(force_error)
 			crc = 0xab01;*/
-	bytes[9] = 0xFF - crc;
-	bytes[10] = START_STOP;
-	
-	
-	console.log(bytes);
-	return bytes;
+	msgBuffer.push(0xFF - crc);
+
+	// Wire format: 0x7E start, an ignored poll-id slot, the byte-stuffed
+	// payload+crc and a 0x7E stop. Real SPORT sensors escape 0x7D/0x7E as
+	// DLE + (byte ^ 0x20); the tracker un-escapes them (frskyx.c).
+	var bytes = [];
+	bytes.push(START_STOP);
+	bytes.push(0);
+	for (var i = 0; i < msgBuffer.length; ++i) {
+		if (msgBuffer[i] == 0x7D || msgBuffer[i] == START_STOP) {
+			bytes.push(0x7D);
+			bytes.push(msgBuffer[i] ^ 0x20);
+		} else {
+			bytes.push(msgBuffer[i]);
+		}
+	}
+	bytes.push(START_STOP);
+
+	return new Uint8Array(bytes);
 }
 
 function build_smartport_msg_altitude_pack(altitude){
